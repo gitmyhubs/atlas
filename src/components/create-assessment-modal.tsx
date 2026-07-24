@@ -184,7 +184,6 @@ export function CreateAssessmentModal({
                 <Select id="status" defaultValue={initialData.status}>
                   <option value="Draft">Draft</option>
                   <option value="Active">Active</option>
-                  <option value="Archived">Archived</option>
                 </Select>
               </div>
             </div>

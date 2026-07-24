@@ -9,7 +9,6 @@ import {
   BarChart3,
   Pencil,
   UserPlus,
-  ArchiveIcon,
   BookOpen,
   CheckCircle2,
   Calendar,
@@ -116,7 +115,6 @@ const sidebar = {
 const statusVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
   Active: "default",
   Draft: "secondary",
-  Archived: "outline",
 };
 
 const difficultyVariant: Record<string, "default" | "secondary" | "outline"> = {
@@ -158,7 +156,7 @@ const activityBg = {
 export default function CompanyAssessmentDetailPage() {
   const router = useRouter();
   const [editDialogOpen, setEditDialogOpen] = useState(false);
-  const [archiveDialogOpen, setArchiveDialogOpen] = useState(false);
+
   const [assignModalOpen, setAssignModalOpen] = useState(false);
 
   const editAssessmentData: AssessmentFormData = {
@@ -210,11 +208,7 @@ export default function CompanyAssessmentDetailPage() {
                   <BarChart3 className="size-4" />
                   View Results
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setArchiveDialogOpen(true)}>
-                  <ArchiveIcon className="size-4" />
-                  Archive
-                </DropdownMenuItem>
+
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -692,15 +686,6 @@ export default function CompanyAssessmentDetailPage() {
         onOpenChange={setEditDialogOpen}
       />
 
-      <ConfirmationDialog
-        open={archiveDialogOpen}
-        onOpenChange={setArchiveDialogOpen}
-        title="Archive Assessment"
-        description={`Are you sure you want to archive "${assessment.title}"? Archived assessments can be restored later.`}
-        confirmLabel="Archive"
-        variant="destructive"
-        onConfirm={() => setArchiveDialogOpen(false)}
-      />
 
       <AssignCandidatesModal
         open={assignModalOpen}
