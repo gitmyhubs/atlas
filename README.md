@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atlas
 
-## Getting Started
+> **Working title** for an AI-powered developer assessment platform.
 
-First, run the development server:
+Atlas is a modern web application designed to help companies evaluate technical talent through AI-powered assessments, coding challenges, and hiring workflows. It also provides candidates with tools to practice coding, prepare for interviews, and track their progress.
+
+## ✨ Features
+
+- AI-Powered Developer Assessments
+- Coding Practice
+- Mock Interviews
+- Job Management
+- Candidate Management
+- Multi-Role Dashboards
+
+## 🛠️ Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Before you begin, make sure you have the following installed:
+
+- Node.js 20 or later
+- Yarn
+
+### Installation
+
+1. Clone the repository.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Navigate to the project directory.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd <project-folder>
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Install dependencies.
 
-## Learn More
+```bash
+yarn
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Start the development server.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+yarn dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Open your browser and visit:
 
-## Deploy on Vercel
+```
+http://localhost:3000
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📦 Available Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+yarn dev      # Start the development server
+yarn build    # Build the application for production
+yarn start    # Start the production server
+yarn lint     # Run ESLint
+```
+
+## 📌 Note
+
+**Atlas** is the current working title of the project and may be renamed in future releases.
