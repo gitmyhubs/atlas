@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -32,12 +33,13 @@ import {
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils";
 import { AssignCandidatesModal } from "@/components/assign-candidates-modal";
+import { CreateAssessmentModal, type AssessmentFormData } from "@/components/create-assessment-modal";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import {
   Eye,
   Pencil,
   UserPlus,
   BarChart3,
-  Archive,
   Trash2,
   Search,
   SlidersHorizontal,
@@ -57,7 +59,7 @@ interface Assessment {
   duration: string;
   candidates: number;
   avgScore: number;
-  status: "Active" | "Draft" | "Archived";
+  status: "Active" | "Draft";
   created: string;
 }
 
@@ -69,19 +71,18 @@ const initialAssessments: Assessment[] = [
   { id: "5", title: "API Design Patterns", role: "Backend Developer", technology: "API Design", difficulty: "Medium", duration: "75 min", candidates: 0, avgScore: 0, status: "Draft", created: "2 months ago" },
   { id: "6", title: "Python Data Structures", role: "Data Engineer", technology: "Python", difficulty: "Easy", duration: "45 min", candidates: 10, avgScore: 91, status: "Active", created: "5 days ago" },
   { id: "7", title: "Node.js Fundamentals", role: "Full Stack Dev", technology: "Node.js", difficulty: "Medium", duration: "60 min", candidates: 7, avgScore: 69, status: "Active", created: "3 days ago" },
-  { id: "8", title: "Java Spring Boot", role: "Backend Developer", technology: "Java", difficulty: "Hard", duration: "120 min", candidates: 3, avgScore: 88, status: "Archived", created: "3 months ago" },
+  { id: "8", title: "Java Spring Boot", role: "Backend Developer", technology: "Java", difficulty: "Hard", duration: "120 min", candidates: 3, avgScore: 88, status: "Draft", created: "3 months ago" },
   { id: "9", title: "CSS Layout Mastery", role: "Frontend Developer", technology: "CSS", difficulty: "Easy", duration: "30 min", candidates: 20, avgScore: 95, status: "Active", created: "1 day ago" },
   { id: "10", title: "Go Concurrency", role: "Backend Developer", technology: "Go", difficulty: "Hard", duration: "90 min", candidates: 4, avgScore: 65, status: "Draft", created: "1 week ago" },
 ];
 
-const statusOptions = ["Active", "Draft", "Archived"];
+const statusOptions = ["Active", "Draft"];
 const technologyOptions = ["React", "TypeScript", "Node.js", "Python", "Java", "Go", "System Design", "Database", "API Design", "CSS"];
 const difficultyOptions = ["Easy", "Medium", "Hard"];
 
 const statusVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
   Active: "default",
   Draft: "secondary",
-  Archived: "outline",
 };
 
 const difficultyVariant: Record<string, "default" | "secondary" | "destructive" | "outline" | "ghost"> = {
@@ -91,6 +92,7 @@ const difficultyVariant: Record<string, "default" | "secondary" | "destructive" 
 };
 
 export function AssessmentsTable() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [technologyFilter, setTechnologyFilter] = useState("");
@@ -98,6 +100,11 @@ export function AssessmentsTable() {
   const [page, setPage] = useState(1);
   const [assignModalOpen, setAssignModalOpen] = useState(false);
   const [selectedAssessmentTitle, setSelectedAssessmentTitle] = useState("");
+  const [assessments, setAssessments] = useState<Assessment[]>(initialAssessments);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [editAssessmentData, setEditAssessmentData] = useState<AssessmentFormData | null>(null);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
   const pageSize = 10;
 
@@ -110,7 +117,7 @@ export function AssessmentsTable() {
   }, [statusFilter, technologyFilter, difficultyFilter]);
 
   const filteredAssessments = useMemo(() => {
-    let result = [...initialAssessments];
+    let result = [...assessments];
 
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
@@ -127,7 +134,7 @@ export function AssessmentsTable() {
     if (difficultyFilter) result = result.filter((a) => a.difficulty === difficultyFilter);
 
     return result;
-  }, [searchQuery, statusFilter, technologyFilter, difficultyFilter]);
+  }, [assessments, searchQuery, statusFilter, technologyFilter, difficultyFilter]);
 
   const totalPages = Math.ceil(filteredAssessments.length / pageSize);
   const paginatedAssessments = filteredAssessments.slice((page - 1) * pageSize, page * pageSize);
@@ -154,6 +161,52 @@ export function AssessmentsTable() {
     setter(value);
     setPage(1);
   };
+
+  const handleViewDetails = (id: string) => {
+    router.push(`/company/assessments/${id}`);
+  };
+
+  const handleEdit = (assessment: Assessment) => {
+    setEditAssessmentData({
+      assessmentName: assessment.title,
+      jobRole: assessment.role.toLowerCase().replace(/\s+/g, "-"),
+      technology: assessment.technology,
+      difficulty: assessment.difficulty.toLowerCase(),
+      duration: assessment.duration,
+      passingScore: "",
+      assessmentType: "",
+      instructions: "",
+      status: assessment.status,
+    });
+    setEditDialogOpen(true);
+  };
+
+  const handleViewResults = (id: string) => {
+    router.push(`/company/assessments/${id}/results`);
+  };
+
+
+
+  const handleDeleteClick = (id: string) => {
+    setDeleteTargetId(id);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleDeleteConfirm = () => {
+    if (deleteTargetId) {
+      setAssessments((prev) => prev.filter((a) => a.id !== deleteTargetId));
+      setDeleteTargetId(null);
+      setDeleteDialogOpen(false);
+    }
+  };
+
+  const getActionItems = (assessment: Assessment) => [
+    { label: "View Details", icon: Eye, onClick: () => handleViewDetails(assessment.id) },
+    { label: "Edit", icon: Pencil, onClick: () => handleEdit(assessment) },
+    { label: "Assign Candidates", icon: UserPlus, onClick: () => { setSelectedAssessmentTitle(assessment.title); setAssignModalOpen(true); } },
+    { label: "View Results", icon: BarChart3, onClick: () => handleViewResults(assessment.id) },
+    { label: "Delete", icon: Trash2, destructive: true, onClick: () => handleDeleteClick(assessment.id) },
+  ];
 
   return (
     <div className="space-y-6">
@@ -280,16 +333,7 @@ export function AssessmentsTable() {
                 className="relative rounded-lg border border-border bg-card p-3 pr-10"
               >
                 <div className="absolute top-2 right-2">
-                  <ActionMenu
-                    items={[
-                      { label: "View Details", icon: Eye },
-                      { label: "Edit", icon: Pencil },
-                      { label: "Assign Candidates", icon: UserPlus, onClick: () => { setSelectedAssessmentTitle(assessment.title); setAssignModalOpen(true); } },
-                      { label: "View Results", icon: BarChart3 },
-                      { label: "Archive", icon: Archive, destructive: true },
-                      { label: "Delete", icon: Trash2, destructive: true },
-                    ]}
-                  />
+                  <ActionMenu items={getActionItems(assessment)} />
                 </div>
                 <div className="space-y-2.5">
                   <div>
@@ -367,16 +411,7 @@ export function AssessmentsTable() {
                       <span className="text-xs text-muted-foreground">{assessment.created}</span>
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-right">
-                      <ActionMenu
-                        items={[
-                          { label: "View Details", icon: Eye },
-                          { label: "Edit", icon: Pencil },
-                          { label: "Assign Candidates", icon: UserPlus, onClick: () => { setSelectedAssessmentTitle(assessment.title); setAssignModalOpen(true); } },
-                          { label: "View Results", icon: BarChart3 },
-                          { label: "Archive", icon: Archive, destructive: true },
-                          { label: "Delete", icon: Trash2, destructive: true },
-                        ]}
-                      />
+                      <ActionMenu items={getActionItems(assessment)} />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -445,6 +480,23 @@ export function AssessmentsTable() {
         onOpenChange={setAssignModalOpen}
         assessmentName={selectedAssessmentTitle}
         onAssign={() => {}}
+      />
+
+      <CreateAssessmentModal
+        mode="edit"
+        assessment={editAssessmentData}
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+      />
+
+      <ConfirmationDialog
+        open={deleteDialogOpen}
+        onOpenChange={setDeleteDialogOpen}
+        title="Delete Assessment"
+        description="Are you sure you want to delete this assessment? This action cannot be undone."
+        confirmLabel="Delete"
+        variant="destructive"
+        onConfirm={handleDeleteConfirm}
       />
     </div>
   );
