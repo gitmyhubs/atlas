@@ -16,29 +16,31 @@ import { Select } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 
 export interface ScheduleInterviewFormData {
+  candidate: string
+  job: string
   interviewType: string
+  interviewer: string
   date: string
   time: string
   duration: string
-  interviewer: string
-  meetingLink: string
   notes: string
 }
 
 interface ScheduleInterviewModalProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  candidateName: string
+  candidateName?: string
   onSchedule?: (data: ScheduleInterviewFormData) => void
 }
 
 const defaultData: ScheduleInterviewFormData = {
+  candidate: "",
+  job: "",
   interviewType: "",
+  interviewer: "",
   date: "",
   time: "",
   duration: "",
-  interviewer: "",
-  meetingLink: "",
   notes: "",
 }
 
@@ -48,7 +50,10 @@ export function ScheduleInterviewModal({
   candidateName,
   onSchedule,
 }: ScheduleInterviewModalProps) {
-  const [formData, setFormData] = useState<ScheduleInterviewFormData>(defaultData)
+  const [formData, setFormData] = useState<ScheduleInterviewFormData>(() => ({
+    ...defaultData,
+    candidate: candidateName ?? "",
+  }))
 
   const updateField = <K extends keyof ScheduleInterviewFormData>(
     field: K,
@@ -58,28 +63,72 @@ export function ScheduleInterviewModal({
   }
 
   const handleCancel = () => {
-    setFormData(defaultData)
+    setFormData({ ...defaultData, candidate: candidateName ?? "" })
     onOpenChange(false)
   }
 
   const handleSchedule = () => {
     onSchedule?.(formData)
-    setFormData(defaultData)
+    setFormData({ ...defaultData, candidate: candidateName ?? "" })
     onOpenChange(false)
   }
 
   return (
     <Dialog open={open} onOpenChange={handleCancel}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Schedule Interview</DialogTitle>
           <DialogDescription>
-            Schedule an interview with{" "}
-            <span className="font-medium text-foreground">{candidateName}</span>.
+            Fill in the details to schedule an interview.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="space-y-6" key={candidateName ?? undefined}>
+          {/* Candidate & Job */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold text-foreground">Candidate & Job</h3>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="candidate">Candidate</Label>
+                <Select
+                  id="candidate"
+                  value={formData.candidate}
+                  onChange={(e) => updateField("candidate", e.target.value)}
+                >
+                  <option value="" disabled>
+                    Select candidate
+                  </option>
+                  <option value="Sarah Chen">Sarah Chen</option>
+                  <option value="Marcus Johnson">Marcus Johnson</option>
+                  <option value="Priya Patel">Priya Patel</option>
+                  <option value="Alex Kim">Alex Kim</option>
+                  <option value="Emily Rodriguez">Emily Rodriguez</option>
+                  <option value="David Park">David Park</option>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="job">Job</Label>
+                <Select
+                  id="job"
+                  value={formData.job}
+                  onChange={(e) => updateField("job", e.target.value)}
+                >
+                  <option value="" disabled>
+                    Select job
+                  </option>
+                  <option value="Senior Frontend Engineer">Senior Frontend Engineer</option>
+                  <option value="Backend Developer">Backend Developer</option>
+                  <option value="Product Manager">Product Manager</option>
+                  <option value="DevOps Engineer">DevOps Engineer</option>
+                  <option value="UX Designer">UX Designer</option>
+                  <option value="Data Scientist">Data Scientist</option>
+                </Select>
+              </div>
+            </div>
+          </div>
+
+          <hr className="border-border" />
+
           {/* Interview Details */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold text-foreground">Interview Details</h3>
@@ -103,6 +152,40 @@ export function ScheduleInterviewModal({
                 </Select>
               </div>
               <div className="space-y-1.5">
+                <Label htmlFor="interviewer">Interviewer</Label>
+                <Select
+                  id="interviewer"
+                  value={formData.interviewer}
+                  onChange={(e) => updateField("interviewer", e.target.value)}
+                >
+                  <option value="" disabled>
+                    Select interviewer
+                  </option>
+                  <option value="John Doe">John Doe</option>
+                  <option value="Jane Smith">Jane Smith</option>
+                  <option value="Mike Williams">Mike Williams</option>
+                  <option value="Sarah Lee">Sarah Lee</option>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="date">Interview Date</Label>
+                <Input
+                  id="date"
+                  type="date"
+                  value={formData.date}
+                  onChange={(e) => updateField("date", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="time">Interview Time</Label>
+                <Input
+                  id="time"
+                  type="time"
+                  value={formData.time}
+                  onChange={(e) => updateField("time", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
                 <Label htmlFor="duration">Duration</Label>
                 <Select
                   id="duration"
@@ -118,55 +201,6 @@ export function ScheduleInterviewModal({
                   <option value="60 min">60 min</option>
                   <option value="90 min">90 min</option>
                 </Select>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="date">Date</Label>
-                <Input
-                  id="date"
-                  type="date"
-                  value={formData.date}
-                  onChange={(e) => updateField("date", e.target.value)}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="time">Time</Label>
-                <Input
-                  id="time"
-                  type="time"
-                  value={formData.time}
-                  onChange={(e) => updateField("time", e.target.value)}
-                />
-              </div>
-            </div>
-          </div>
-
-          <hr className="border-border" />
-
-          {/* Interviewer & Meeting */}
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-foreground">Interviewer & Meeting</h3>
-            <div className="grid gap-3">
-              <div className="space-y-1.5">
-                <Label htmlFor="interviewer">Interviewer</Label>
-                <Input
-                  id="interviewer"
-                  placeholder="e.g. John Doe"
-                  value={formData.interviewer}
-                  onChange={(e) => updateField("interviewer", e.target.value)}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="meetingLink">
-                  Meeting Link{" "}
-                  <span className="text-muted-foreground font-normal">(optional)</span>
-                </Label>
-                <Input
-                  id="meetingLink"
-                  type="url"
-                  placeholder="e.g. https://meet.google.com/abc-defg-hij"
-                  value={formData.meetingLink}
-                  onChange={(e) => updateField("meetingLink", e.target.value)}
-                />
               </div>
             </div>
           </div>
