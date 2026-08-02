@@ -37,6 +37,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ScheduleInterviewModal, type ScheduleInterviewFormData } from "@/components/schedule-interview-modal";
 
 const interview = {
   id: "1",
@@ -119,6 +120,17 @@ const activityBg = {
 
 export default function CompanyInterviewDetailPage() {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
+
+  const editInterviewData: ScheduleInterviewFormData = {
+    candidate: interview.candidate.name,
+    job: interview.job.title,
+    interviewType: interview.interview.type,
+    interviewer: interview.interview.interviewer,
+    date: "2026-07-28",
+    time: "10:00",
+    duration: interview.interview.duration,
+    notes: interview.notes,
+  };
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -681,6 +693,14 @@ export default function CompanyInterviewDetailPage() {
           </Card>
         </div>
       </div>
+
+      <ScheduleInterviewModal
+        mode="edit"
+        interviewData={editInterviewData}
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        onSchedule={() => {}}
+      />
     </div>
   );
 }
