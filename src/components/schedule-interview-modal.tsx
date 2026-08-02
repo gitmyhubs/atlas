@@ -27,6 +27,8 @@ export interface ScheduleInterviewFormData {
 }
 
 interface ScheduleInterviewModalProps {
+  mode?: "create" | "edit"
+  interviewData?: ScheduleInterviewFormData | null
   open: boolean
   onOpenChange: (open: boolean) => void
   candidateName?: string
@@ -45,15 +47,17 @@ const defaultData: ScheduleInterviewFormData = {
 }
 
 export function ScheduleInterviewModal({
+  mode = "create",
+  interviewData = null,
   open,
   onOpenChange,
   candidateName,
   onSchedule,
 }: ScheduleInterviewModalProps) {
-  const [formData, setFormData] = useState<ScheduleInterviewFormData>(() => ({
-    ...defaultData,
-    candidate: candidateName ?? "",
-  }))
+  const isEdit = mode === "edit"
+  const initialData = interviewData ?? { ...defaultData, candidate: candidateName ?? "" }
+
+  const [formData, setFormData] = useState<ScheduleInterviewFormData>(() => ({ ...initialData }))
 
   const updateField = <K extends keyof ScheduleInterviewFormData>(
     field: K,
@@ -63,13 +67,13 @@ export function ScheduleInterviewModal({
   }
 
   const handleCancel = () => {
-    setFormData({ ...defaultData, candidate: candidateName ?? "" })
+    setFormData({ ...initialData })
     onOpenChange(false)
   }
 
   const handleSchedule = () => {
     onSchedule?.(formData)
-    setFormData({ ...defaultData, candidate: candidateName ?? "" })
+    setFormData({ ...initialData })
     onOpenChange(false)
   }
 
@@ -77,13 +81,15 @@ export function ScheduleInterviewModal({
     <Dialog open={open} onOpenChange={handleCancel}>
       <DialogContent className="sm:max-w-lg max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Schedule Interview</DialogTitle>
+          <DialogTitle>{isEdit ? "Edit Interview" : "Schedule Interview"}</DialogTitle>
           <DialogDescription>
-            Fill in the details to schedule an interview.
+            {isEdit
+              ? "Update the interview details below."
+              : "Fill in the details to schedule an interview."}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-6" key={candidateName ?? undefined}>
+        <div className="space-y-6" key={interviewData ? JSON.stringify(interviewData) : undefined}>
           {/* Candidate & Job */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold text-foreground">Candidate & Job</h3>
@@ -232,7 +238,7 @@ export function ScheduleInterviewModal({
           <Button variant="ghost" onClick={handleCancel}>
             Cancel
           </Button>
-          <Button onClick={handleSchedule}>Schedule Interview</Button>
+          <Button onClick={handleSchedule}>{isEdit ? "Save Changes" : "Schedule Interview"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

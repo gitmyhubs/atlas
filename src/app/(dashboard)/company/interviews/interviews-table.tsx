@@ -31,7 +31,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ScheduleInterviewModal } from "@/components/schedule-interview-modal";
+import { ScheduleInterviewModal, type ScheduleInterviewFormData } from "@/components/schedule-interview-modal";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { cn } from "@/lib/utils";
 import {
@@ -55,22 +55,24 @@ interface Interview {
   interviewer: string;
   date: string;
   time: string;
+  duration: string;
+  notes: string;
   status: "Scheduled" | "Completed" | "Cancelled";
 }
 
 const initialInterviews: Interview[] = [
-  { id: "1", candidate: "Sarah Chen", role: "Senior Frontend", type: "Technical", interviewer: "John Doe", date: "Tomorrow", time: "10:00 AM", status: "Scheduled" },
-  { id: "2", candidate: "Marcus Johnson", role: "Product Manager", type: "Culture Fit", interviewer: "Jane Smith", date: "In 2 days", time: "2:00 PM", status: "Scheduled" },
-  { id: "3", candidate: "Priya Patel", role: "DevOps Engineer", type: "System Design", interviewer: "John Doe", date: "In 3 days", time: "11:00 AM", status: "Scheduled" },
-  { id: "4", candidate: "Alex Kim", role: "Backend Developer", type: "Technical", interviewer: "Jane Smith", date: "Last week", time: "3:00 PM", status: "Completed" },
-  { id: "5", candidate: "Emily Rodriguez", role: "UX Designer", type: "Portfolio Review", interviewer: "John Doe", date: "2 weeks ago", time: "9:00 AM", status: "Completed" },
-  { id: "6", candidate: "David Park", role: "Data Scientist", type: "Behavioral", interviewer: "Jane Smith", date: "Last month", time: "1:00 PM", status: "Cancelled" },
-  { id: "7", candidate: "Lisa Wang", role: "Frontend Developer", type: "HR Screen", interviewer: "John Doe", date: "In 5 days", time: "4:00 PM", status: "Scheduled" },
-  { id: "8", candidate: "James Miller", role: "Backend Developer", type: "Technical", interviewer: "Jane Smith", date: "3 days ago", time: "11:30 AM", status: "Completed" },
-  { id: "9", candidate: "Sofia Garcia", role: "Product Manager", type: "Culture Fit", interviewer: "John Doe", date: "Last week", time: "2:30 PM", status: "Completed" },
-  { id: "10", candidate: "Ryan Lee", role: "DevOps Engineer", type: "System Design", interviewer: "Jane Smith", date: "2 weeks ago", time: "10:00 AM", status: "Cancelled" },
-  { id: "11", candidate: "Anna Thompson", role: "UX Designer", type: "Portfolio Review", interviewer: "John Doe", date: "In 1 week", time: "3:30 PM", status: "Scheduled" },
-  { id: "12", candidate: "Michael Brown", role: "Senior Frontend", type: "Technical", interviewer: "Jane Smith", date: "Yesterday", time: "9:30 AM", status: "Completed" },
+  { id: "1", candidate: "Sarah Chen", role: "Senior Frontend", type: "Technical", interviewer: "John Doe", date: "Tomorrow", time: "10:00 AM", duration: "60 min", notes: "Focus on React and system design.", status: "Scheduled" },
+  { id: "2", candidate: "Marcus Johnson", role: "Product Manager", type: "Culture Fit", interviewer: "Jane Smith", date: "In 2 days", time: "2:00 PM", duration: "45 min", notes: "Assess leadership and team collaboration.", status: "Scheduled" },
+  { id: "3", candidate: "Priya Patel", role: "DevOps Engineer", type: "System Design", interviewer: "John Doe", date: "In 3 days", time: "11:00 AM", duration: "90 min", notes: "Review CI/CD pipeline experience.", status: "Scheduled" },
+  { id: "4", candidate: "Alex Kim", role: "Backend Developer", type: "Technical", interviewer: "Jane Smith", date: "Last week", time: "3:00 PM", duration: "60 min", notes: "Deep dive into API design and databases.", status: "Completed" },
+  { id: "5", candidate: "Emily Rodriguez", role: "UX Designer", type: "Portfolio Review", interviewer: "John Doe", date: "2 weeks ago", time: "9:00 AM", duration: "45 min", notes: "Review design portfolio and process.", status: "Completed" },
+  { id: "6", candidate: "David Park", role: "Data Scientist", type: "Behavioral", interviewer: "Jane Smith", date: "Last month", time: "1:00 PM", duration: "30 min", notes: "Evaluate problem-solving approach.", status: "Cancelled" },
+  { id: "7", candidate: "Lisa Wang", role: "Frontend Developer", type: "HR Screen", interviewer: "John Doe", date: "In 5 days", time: "4:00 PM", duration: "30 min", notes: "Initial screening and culture check.", status: "Scheduled" },
+  { id: "8", candidate: "James Miller", role: "Backend Developer", type: "Technical", interviewer: "Jane Smith", date: "3 days ago", time: "11:30 AM", duration: "60 min", notes: "Algorithm and data structure assessment.", status: "Completed" },
+  { id: "9", candidate: "Sofia Garcia", role: "Product Manager", type: "Culture Fit", interviewer: "John Doe", date: "Last week", time: "2:30 PM", duration: "45 min", notes: "Team fit and communication style.", status: "Completed" },
+  { id: "10", candidate: "Ryan Lee", role: "DevOps Engineer", type: "System Design", interviewer: "Jane Smith", date: "2 weeks ago", time: "10:00 AM", duration: "90 min", notes: "Cloud infrastructure and scaling.", status: "Cancelled" },
+  { id: "11", candidate: "Anna Thompson", role: "UX Designer", type: "Portfolio Review", interviewer: "John Doe", date: "In 1 week", time: "3:30 PM", duration: "45 min", notes: "Review recent project case studies.", status: "Scheduled" },
+  { id: "12", candidate: "Michael Brown", role: "Senior Frontend", type: "Technical", interviewer: "Jane Smith", date: "Yesterday", time: "9:30 AM", duration: "60 min", notes: "Performance optimization and testing.", status: "Completed" },
 ];
 
 const statusOptions = ["Scheduled", "Completed", "Cancelled"];
@@ -82,6 +84,38 @@ const statusVariant: Record<string, "default" | "secondary" | "destructive" | "o
   Cancelled: "destructive",
 };
 
+const relativeDateToISO = (relative: string): string => {
+  const now = new Date();
+  const map: Record<string, number> = {
+    "Yesterday": -1,
+    "Tomorrow": 1,
+    "In 2 days": 2,
+    "In 3 days": 3,
+    "In 5 days": 5,
+    "In 1 week": 7,
+    "Last week": -7,
+    "3 days ago": -3,
+    "2 weeks ago": -14,
+    "Last month": -30,
+  };
+  const offset = map[relative];
+  if (offset === undefined) return "";
+  const d = new Date(now);
+  d.setDate(d.getDate() + offset);
+  return d.toISOString().split("T")[0];
+};
+
+const timeTo24h = (time: string): string => {
+  const match = time.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return "";
+  let hours = parseInt(match[1], 10);
+  const minutes = match[2];
+  const period = match[3].toUpperCase();
+  if (period === "PM" && hours !== 12) hours += 12;
+  if (period === "AM" && hours === 12) hours = 0;
+  return `${String(hours).padStart(2, "0")}:${minutes}`;
+};
+
 export function InterviewsTable() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
@@ -90,6 +124,8 @@ export function InterviewsTable() {
   const [page, setPage] = useState(1);
   const [interviews, setInterviews] = useState<Interview[]>(initialInterviews);
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editInterviewData, setEditInterviewData] = useState<ScheduleInterviewFormData | null>(null);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [cancelTargetId, setCancelTargetId] = useState<string | null>(null);
 
@@ -149,8 +185,18 @@ export function InterviewsTable() {
     router.push(`/company/interviews/${id}`);
   };
 
-  const handleEdit = (id: string) => {
-    router.push(`/company/interviews/${id}/edit`);
+  const handleEdit = (interview: Interview) => {
+    setEditInterviewData({
+      candidate: interview.candidate,
+      job: interview.role,
+      interviewType: interview.type,
+      interviewer: interview.interviewer,
+      date: relativeDateToISO(interview.date),
+      time: timeTo24h(interview.time),
+      duration: interview.duration,
+      notes: interview.notes,
+    });
+    setEditModalOpen(true);
   };
 
   const handleSubmitFeedback = (id: string) => {
@@ -176,7 +222,7 @@ export function InterviewsTable() {
 
   const getActionItems = (interview: Interview) => [
     { label: "View Details", icon: Eye, onClick: () => handleViewDetails(interview.id) },
-    { label: "Edit Interview", icon: Pencil, onClick: () => handleEdit(interview.id) },
+    { label: "Edit Interview", icon: Pencil, onClick: () => handleEdit(interview) },
     { label: "Submit Feedback", icon: MessageSquare, onClick: () => handleSubmitFeedback(interview.id) },
     ...(interview.status === "Scheduled"
       ? [{ label: "Cancel Interview", icon: XCircle, destructive: true as const, onClick: () => handleCancelClick(interview.id) }]
@@ -414,6 +460,14 @@ export function InterviewsTable() {
         open={scheduleModalOpen}
         onOpenChange={setScheduleModalOpen}
         candidateName=""
+        onSchedule={() => {}}
+      />
+
+      <ScheduleInterviewModal
+        mode="edit"
+        interviewData={editInterviewData}
+        open={editModalOpen}
+        onOpenChange={setEditModalOpen}
         onSchedule={() => {}}
       />
 
