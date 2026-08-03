@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
 import { HiringFunnel } from "@/components/dashboard/widgets/hiring-funnel";
 import { TopPerformingRoles } from "@/components/dashboard/widgets/top-performing-roles";
+import { HiringTrends } from "@/components/dashboard/widgets/hiring-trends";
 import { Users, Calendar, Briefcase, Clock } from "lucide-react";
 
 const metrics = [
@@ -101,6 +102,8 @@ export default function CompanyAnalyticsPage() {
         <HiringFunnel title="Hiring Funnel" stages={funnelStages} />
         <TopPerformingRoles title="Top Performing Roles" roles={topRoles} />
       </div>
+
+      <HiringTrends />
     </div>
   );
 }
