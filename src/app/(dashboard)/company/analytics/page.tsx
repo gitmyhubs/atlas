@@ -8,6 +8,7 @@ import { HiringFunnel } from "@/components/dashboard/widgets/hiring-funnel";
 import { TopPerformingRoles } from "@/components/dashboard/widgets/top-performing-roles";
 import { HiringTrends } from "@/components/dashboard/widgets/hiring-trends";
 import { AnalyticsFilters } from "./analytics-filters";
+import { AnalyticsEmpty } from "./analytics-empty";
 import { Users, Calendar, Briefcase, Clock } from "lucide-react";
 
 const allMetrics = [
@@ -158,25 +159,31 @@ export default function CompanyAnalyticsPage() {
         />
       )}
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        {metrics.map((metric) => (
-          <StatCard
-            key={metric.title}
-            title={metric.title}
-            value={String(metric.value)}
-            change={metric.change}
-            changeLabel={metric.changeLabel}
-            icon={metric.icon}
-          />
-        ))}
-      </div>
+      {metrics.length === 0 ? (
+        <AnalyticsEmpty hasFilters={activeFilters.length > 0} onClearFilters={resetFilters} />
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            {metrics.map((metric) => (
+              <StatCard
+                key={metric.title}
+                title={metric.title}
+                value={String(metric.value)}
+                change={metric.change}
+                changeLabel={metric.changeLabel}
+                icon={metric.icon}
+              />
+            ))}
+          </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-        <HiringFunnel title="Hiring Funnel" stages={funnelStages} />
-        <TopPerformingRoles title="Top Performing Roles" roles={topRoles} />
-      </div>
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <HiringFunnel title="Hiring Funnel" stages={funnelStages} />
+            <TopPerformingRoles title="Top Performing Roles" roles={topRoles} />
+          </div>
 
-      <HiringTrends />
+          <HiringTrends />
+        </>
+      )}
     </div>
   );
 }
