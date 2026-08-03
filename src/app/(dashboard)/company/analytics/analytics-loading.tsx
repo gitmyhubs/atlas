@@ -23,7 +23,7 @@ function FunnelSkeleton() {
   return (
     <Card className="overflow-hidden">
       <CardHeader>
-        <Skeleton className="h-4 w-28 sm:h-5 sm:w-32" />
+        <Skeleton className="h-3 w-28 sm:h-4 sm:w-32" />
       </CardHeader>
       <CardContent>
         <div className="space-y-3 sm:space-y-4">
@@ -49,7 +49,7 @@ function TopRolesSkeleton() {
   return (
     <Card className="overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 px-3 sm:px-4 pt-3 sm:pt-4">
-        <Skeleton className="h-4 w-36 sm:h-5 sm:w-44" />
+        <Skeleton className="h-3 w-36 sm:h-4 sm:w-44" />
       </CardHeader>
       <CardContent className="px-3 pb-3 sm:px-4 sm:pb-4">
         <div className="space-y-1.5 sm:space-y-2">
@@ -86,9 +86,9 @@ function TopRolesSkeleton() {
 
 function ChartSkeleton() {
   return (
-    <Card>
+    <Card className="overflow-hidden">
       <CardHeader>
-        <Skeleton className="h-4 w-32 sm:h-5 sm:w-36" />
+        <Skeleton className="h-3 w-32 sm:h-4 sm:w-36" />
       </CardHeader>
       <CardContent>
         <div className="relative h-55 sm:h-70 md:h-75">
@@ -123,12 +123,10 @@ function ChartSkeleton() {
 
 function FiltersSkeleton() {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-wrap gap-2">
-        <Skeleton className="h-9 w-28 rounded-lg sm:h-10 sm:w-32" />
-        <Skeleton className="h-9 w-28 rounded-lg sm:h-10 sm:w-32" />
-        <Skeleton className="h-9 w-32 rounded-lg sm:h-10 sm:w-36" />
-      </div>
+    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+      <Skeleton className="h-8 w-28 rounded-md sm:h-7 sm:w-32" />
+      <Skeleton className="h-8 w-28 rounded-md sm:h-7 sm:w-32" />
+      <Skeleton className="h-8 w-32 rounded-md sm:h-7 sm:w-36" />
     </div>
   );
 }

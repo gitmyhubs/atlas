@@ -41,9 +41,9 @@ export function HiringTrends({
   title = "Hiring Trends",
 }: HiringTrendsProps) {
   return (
-    <Card>
+    <Card className="overflow-hidden">
       <CardHeader>
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
+        <CardTitle className="text-xs font-medium sm:text-sm">{title}</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="h-55 sm:h-70 md:h-75">
