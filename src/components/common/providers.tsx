@@ -2,6 +2,7 @@
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { type ReactNode } from "react";
+import { ToastProvider } from "@/components/ui/toast";
 
 interface ProvidersProps {
   children: ReactNode;
@@ -15,7 +16,7 @@ export function Providers({ children }: ProvidersProps) {
       enableSystem
       disableTransitionOnChange
     >
-      {children}
+      <ToastProvider>{children}</ToastProvider>
     </NextThemesProvider>
   );
 }
