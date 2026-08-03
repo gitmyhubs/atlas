@@ -3,6 +3,7 @@
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
 import { HiringFunnel } from "@/components/dashboard/widgets/hiring-funnel";
+import { TopPerformingRoles } from "@/components/dashboard/widgets/top-performing-roles";
 import { Users, Calendar, Briefcase, Clock } from "lucide-react";
 
 const metrics = [
@@ -36,6 +37,44 @@ const metrics = [
   },
 ];
 
+const topRoles = [
+  {
+    id: "1",
+    name: "Senior Frontend Developer",
+    totalApplicants: 87,
+    interviews: 24,
+    offers: 6,
+  },
+  {
+    id: "2",
+    name: "Backend Engineer",
+    totalApplicants: 72,
+    interviews: 18,
+    offers: 4,
+  },
+  {
+    id: "3",
+    name: "Product Manager",
+    totalApplicants: 64,
+    interviews: 15,
+    offers: 3,
+  },
+  {
+    id: "4",
+    name: "UX Designer",
+    totalApplicants: 53,
+    interviews: 12,
+    offers: 2,
+  },
+  {
+    id: "5",
+    name: "DevOps Engineer",
+    totalApplicants: 41,
+    interviews: 9,
+    offers: 2,
+  },
+];
+
 const funnelStages = [
   { stage: "Applied", count: 342, percentage: 100 },
   { stage: "Screened", count: 218, percentage: 64 },
@@ -58,7 +97,10 @@ export default function CompanyAnalyticsPage() {
         ))}
       </div>
 
-      <HiringFunnel title="Hiring Funnel" stages={funnelStages} />
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+        <HiringFunnel title="Hiring Funnel" stages={funnelStages} />
+        <TopPerformingRoles title="Top Performing Roles" roles={topRoles} />
+      </div>
     </div>
   );
 }
