@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown } from "lucide-react";
 
-const dateRangeOptions = [
+export const dateRangeOptions = [
   { label: "All Time", value: "" },
   { label: "Last 7 Days", value: "7" },
   { label: "Last 14 Days", value: "14" },

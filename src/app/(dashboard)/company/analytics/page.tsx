@@ -7,7 +7,7 @@ import { Filters, type FilterOption } from "@/components/ui/filters";
 import { HiringFunnel } from "@/components/dashboard/widgets/hiring-funnel";
 import { TopPerformingRoles } from "@/components/dashboard/widgets/top-performing-roles";
 import { HiringTrends } from "@/components/dashboard/widgets/hiring-trends";
-import { AnalyticsFilters } from "./analytics-filters";
+import { AnalyticsFilters, dateRangeOptions } from "./analytics-filters";
 import { AnalyticsEmpty } from "./analytics-empty";
 import { Users, Calendar, Briefcase, Clock } from "lucide-react";
 
@@ -64,15 +64,6 @@ const allFunnelStages = [
   { stage: "Interviewed", count: 87, percentage: 25 },
   { stage: "Offered", count: 24, percentage: 7 },
   { stage: "Hired", count: 12, percentage: 4 },
-];
-
-const dateRangeOptions = [
-  { label: "All Time", value: "" },
-  { label: "Last 7 Days", value: "7" },
-  { label: "Last 14 Days", value: "14" },
-  { label: "Last 30 Days", value: "30" },
-  { label: "Last 60 Days", value: "60" },
-  { label: "Last 90 Days", value: "90" },
 ];
 
 export default function CompanyAnalyticsPage() {
@@ -139,7 +130,7 @@ export default function CompanyAnalyticsPage() {
         description="View your hiring analytics and insights."
       />
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <AnalyticsFilters
           dateRange={dateRange}
           department={department}
