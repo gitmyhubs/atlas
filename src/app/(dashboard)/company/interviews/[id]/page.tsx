@@ -25,6 +25,7 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { PageHeader } from "@/components/ui/page-header";
 import {
@@ -119,6 +120,7 @@ const activityBg = {
 };
 
 export default function CompanyInterviewDetailPage() {
+  const router = useRouter();
   const [editDialogOpen, setEditDialogOpen] = useState(false);
 
   const editInterviewData: ScheduleInterviewFormData = {
@@ -151,7 +153,7 @@ export default function CompanyInterviewDetailPage() {
             <Button
               variant="outline"
               size="icon-sm"
-              onClick={() => window.history.back()}
+              onClick={() => router.push("/company/interviews")}
               aria-label="Go back"
             >
               <ArrowLeft className="size-3.5" />
@@ -159,7 +161,7 @@ export default function CompanyInterviewDetailPage() {
             <Button variant="default" size="icon-sm" onClick={() => setEditDialogOpen(true)} aria-label="Edit interview">
               <Pencil className="size-3.5" />
             </Button>
-            <Button variant="outline" size="icon-sm" aria-label="Submit feedback">
+            <Button variant="outline" size="icon-sm" aria-label="Submit feedback" onClick={() => router.push(`/company/interviews/${interview.id}/feedback`)}>
               <MessageSquare className="size-3.5" />
             </Button>
           </div>

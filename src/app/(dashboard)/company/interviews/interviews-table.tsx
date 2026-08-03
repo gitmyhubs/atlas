@@ -123,7 +123,6 @@ export function InterviewsTable() {
   const [typeFilter, setTypeFilter] = useState("");
   const [page, setPage] = useState(1);
   const [interviews, setInterviews] = useState<Interview[]>(initialInterviews);
-  const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editInterviewData, setEditInterviewData] = useState<ScheduleInterviewFormData | null>(null);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
@@ -455,13 +454,6 @@ export function InterviewsTable() {
           )}
         </>
       )}
-
-      <ScheduleInterviewModal
-        open={scheduleModalOpen}
-        onOpenChange={setScheduleModalOpen}
-        candidateName=""
-        onSchedule={() => {}}
-      />
 
       <ScheduleInterviewModal
         mode="edit"
