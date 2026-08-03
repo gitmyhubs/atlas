@@ -2,6 +2,7 @@
 
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
+import { HiringFunnel } from "@/components/dashboard/widgets/hiring-funnel";
 import { Users, Calendar, Briefcase, Clock } from "lucide-react";
 
 const metrics = [
@@ -35,6 +36,14 @@ const metrics = [
   },
 ];
 
+const funnelStages = [
+  { stage: "Applied", count: 342, percentage: 100 },
+  { stage: "Screened", count: 218, percentage: 64 },
+  { stage: "Interviewed", count: 87, percentage: 25 },
+  { stage: "Offered", count: 24, percentage: 7 },
+  { stage: "Hired", count: 12, percentage: 4 },
+];
+
 export default function CompanyAnalyticsPage() {
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -48,6 +57,8 @@ export default function CompanyAnalyticsPage() {
           <StatCard key={metric.title} {...metric} />
         ))}
       </div>
+
+      <HiringFunnel title="Hiring Funnel" stages={funnelStages} />
     </div>
   );
 }
