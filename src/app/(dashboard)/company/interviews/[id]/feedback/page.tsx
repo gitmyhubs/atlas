@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { PageHeader } from "@/components/ui/page-header";
 import {
@@ -139,6 +140,7 @@ function StarRating({
 }
 
 export default function InterviewFeedbackPage() {
+  const router = useRouter();
   const [feedback, setFeedback] = useState<FeedbackData>({
     technical: 0,
     communication: 0,
@@ -165,7 +167,7 @@ export default function InterviewFeedbackPage() {
   };
 
   const handleCancel = () => {
-    window.history.back();
+    router.push(`/company/interviews/${interview.id}`);
   };
 
   return (
@@ -196,7 +198,7 @@ export default function InterviewFeedbackPage() {
           <Button
             variant="outline"
             size="icon-sm"
-            onClick={() => window.history.back()}
+            onClick={() => router.push(`/company/interviews/${interview.id}`)}
             aria-label="Go back"
           >
             <ArrowLeft className="size-3.5" />
