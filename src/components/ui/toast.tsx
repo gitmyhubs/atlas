@@ -28,6 +28,11 @@ function useToast() {
 
 function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = React.useState<Toast[]>([])
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const toast = React.useCallback(
     (message: string, options?: { variant?: "default" | "success" }) => {
@@ -47,33 +52,34 @@ function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      {createPortal(
-        <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 sm:bottom-6 sm:right-6">
-          {toasts.map((t) => (
-            <div
-              key={t.id}
-              className={cn(
-                "pointer-events-auto flex items-center gap-3 rounded-lg border bg-popover px-4 py-3 text-sm text-popover-foreground shadow-lg animate-in fade-in-0 slide-in-from-bottom-2",
-                t.variant === "success" && "border-success/30"
-              )}
-            >
-              {t.variant === "success" && (
-                <CheckCircle2 className="size-4 shrink-0 text-success" />
-              )}
-              <span className="flex-1">{t.message}</span>
-              <button
-                type="button"
-                onClick={() => dismiss(t.id)}
-                className="shrink-0 rounded-md p-0.5 text-muted-foreground hover:text-foreground"
-                aria-label="Dismiss"
+      {mounted &&
+        createPortal(
+          <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 sm:bottom-6 sm:right-6">
+            {toasts.map((t) => (
+              <div
+                key={t.id}
+                className={cn(
+                  "pointer-events-auto flex items-center gap-3 rounded-lg border bg-popover px-4 py-3 text-sm text-popover-foreground shadow-lg animate-in fade-in-0 slide-in-from-bottom-2",
+                  t.variant === "success" && "border-success/30"
+                )}
               >
-                <X className="size-3.5" />
-              </button>
-            </div>
-          ))}
-        </div>,
-        document.body
-      )}
+                {t.variant === "success" && (
+                  <CheckCircle2 className="size-4 shrink-0 text-success" />
+                )}
+                <span className="flex-1">{t.message}</span>
+                <button
+                  type="button"
+                  onClick={() => dismiss(t.id)}
+                  className="shrink-0 rounded-md p-0.5 text-muted-foreground hover:text-foreground"
+                  aria-label="Dismiss"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>,
+          document.body
+        )}
     </ToastContext.Provider>
   )
 }
