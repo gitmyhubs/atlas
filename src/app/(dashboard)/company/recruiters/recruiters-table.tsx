@@ -48,6 +48,10 @@ import {
   EditRecruiterModal,
   type RecruiterData,
 } from "@/components/edit-recruiter-modal";
+import {
+  AssignJobsModal,
+  type AssignJobsRecruiter,
+} from "@/components/assign-jobs-modal";
 
 interface CompanyRecruiter {
   id: string;
@@ -210,6 +214,8 @@ export function RecruiterTable() {
   const [selectedRecruiterId, setSelectedRecruiterId] = useState<string | null>(null);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editingRecruiter, setEditingRecruiter] = useState<RecruiterData | null>(null);
+  const [assignJobsOpen, setAssignJobsOpen] = useState(false);
+  const [assignJobsRecruiter, setAssignJobsRecruiter] = useState<AssignJobsRecruiter | null>(null);
 
   const handleRoleToggle = (role: string) => {
     setActiveRoleFilters((prev) =>
@@ -287,7 +293,14 @@ export function RecruiterTable() {
       setEditModalOpen(true)
     } },
     { label: "Send Message", icon: Send, onClick: () => {} },
-    { label: "Assign Jobs", icon: Briefcase, onClick: () => {} },
+    { label: "Assign Jobs", icon: Briefcase, onClick: () => {
+      setAssignJobsRecruiter({
+        id: recruiter.id,
+        name: recruiter.name,
+        jobIds: [],
+      })
+      setAssignJobsOpen(true)
+    } },
     { label: "Remove Recruiter", icon: Trash2, onClick: () => {}, destructive: true },
   ];
 
@@ -617,6 +630,12 @@ export function RecruiterTable() {
         open={editModalOpen}
         onOpenChange={setEditModalOpen}
         recruiter={editingRecruiter ?? undefined}
+      />
+
+      <AssignJobsModal
+        open={assignJobsOpen}
+        onOpenChange={setAssignJobsOpen}
+        recruiter={assignJobsRecruiter ?? undefined}
       />
     </div>
   );
