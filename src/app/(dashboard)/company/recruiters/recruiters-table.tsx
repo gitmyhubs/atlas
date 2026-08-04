@@ -35,16 +35,15 @@ import {
   SlidersHorizontal,
   ChevronDown,
   Users,
-  Edit,
-  Trash2,
-  UserCheck,
-  UserX,
   ExternalLink,
-  Briefcase,
-  Clock,
+  Edit,
   Send,
+  Briefcase,
+  Trash2,
+  Clock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RecruiterDetailsDrawer } from "@/components/dashboard/recruiter-details-drawer";
 
 interface CompanyRecruiter {
   id: string;
@@ -203,6 +202,8 @@ export function RecruiterTable() {
   const [activeRoleFilters, setActiveRoleFilters] = useState<string[]>([]);
   const [activeStatusFilters, setActiveStatusFilters] = useState<string[]>([]);
   const [page, setPage] = useState(1);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedRecruiterId, setSelectedRecruiterId] = useState<string | null>(null);
 
   const handleRoleToggle = (role: string) => {
     setActiveRoleFilters((prev) =>
@@ -259,13 +260,18 @@ export function RecruiterTable() {
   );
 
   const getActionItems = (recruiter: CompanyRecruiter): ActionMenuItem[] => [
-    { label: "View Profile", icon: ExternalLink, onClick: () => {} },
-    { label: "Edit", icon: Edit, onClick: () => {} },
+    {
+      label: "View Profile",
+      icon: ExternalLink,
+      onClick: () => {
+        setSelectedRecruiterId(recruiter.id);
+        setDrawerOpen(true);
+      },
+    },
+    { label: "Edit Recruiter", icon: Edit, onClick: () => {} },
     { label: "Send Message", icon: Send, onClick: () => {} },
-    ...(recruiter.status === "Active"
-      ? [{ label: "Deactivate", icon: UserX, onClick: () => {}, destructive: true }]
-      : [{ label: "Activate", icon: UserCheck, onClick: () => {} }]),
-    { label: "Remove", icon: Trash2, onClick: () => {}, destructive: true },
+    { label: "Assign Jobs", icon: Briefcase, onClick: () => {} },
+    { label: "Remove Recruiter", icon: Trash2, onClick: () => {}, destructive: true },
   ];
 
   return (
@@ -382,7 +388,7 @@ export function RecruiterTable() {
             {paginatedRecruiters.map((recruiter) => (
               <div
                 key={recruiter.id}
-                className="rounded-lg border border-border bg-card p-3 transition-colors hover:bg-muted/30"
+                className="rounded-lg border border-border bg-card p-3"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -398,7 +404,9 @@ export function RecruiterTable() {
                       </p>
                     </div>
                   </div>
-                  <ActionMenu items={getActionItems(recruiter)} />
+                  <div onClick={(e) => e.stopPropagation()}>
+                    <ActionMenu items={getActionItems(recruiter)} />
+                  </div>
                 </div>
 
                 <div className="ml-8.5 space-y-1.5">
@@ -453,7 +461,9 @@ export function RecruiterTable() {
               </TableHeader>
               <TableBody>
                 {paginatedRecruiters.map((recruiter) => (
-                  <TableRow key={recruiter.id}>
+                  <TableRow
+                    key={recruiter.id}
+                  >
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Avatar size="sm">
@@ -506,7 +516,9 @@ export function RecruiterTable() {
                       </div>
                     </TableCell>
                     <TableCell className="text-right">
-                      <ActionMenu items={getActionItems(recruiter)} />
+                      <div onClick={(e) => e.stopPropagation()}>
+                        <ActionMenu items={getActionItems(recruiter)} />
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -577,6 +589,12 @@ export function RecruiterTable() {
           )}
         </>
       )}
+
+      <RecruiterDetailsDrawer
+        open={drawerOpen}
+        onOpenChange={setDrawerOpen}
+        recruiterId={selectedRecruiterId ?? undefined}
+      />
     </div>
   );
 }
