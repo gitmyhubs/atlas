@@ -44,6 +44,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RecruiterDetailsDrawer } from "@/components/dashboard/recruiter-details-drawer";
+import {
+  EditRecruiterModal,
+  type RecruiterData,
+} from "@/components/edit-recruiter-modal";
 
 interface CompanyRecruiter {
   id: string;
@@ -204,6 +208,8 @@ export function RecruiterTable() {
   const [page, setPage] = useState(1);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedRecruiterId, setSelectedRecruiterId] = useState<string | null>(null);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editingRecruiter, setEditingRecruiter] = useState<RecruiterData | null>(null);
 
   const handleRoleToggle = (role: string) => {
     setActiveRoleFilters((prev) =>
@@ -268,7 +274,18 @@ export function RecruiterTable() {
         setDrawerOpen(true);
       },
     },
-    { label: "Edit Recruiter", icon: Edit, onClick: () => {} },
+    { label: "Edit Recruiter", icon: Edit, onClick: () => {
+      setEditingRecruiter({
+        id: recruiter.id,
+        fullName: recruiter.name,
+        email: recruiter.email,
+        role: recruiter.role.toLowerCase().replace(/ /g, "-").replace("lead-recruiter", "lead").replace("senior-recruiter", "senior").replace("junior-recruiter", "junior"),
+        department: "engineering",
+        jobIds: [],
+        status: recruiter.status.toLowerCase(),
+      })
+      setEditModalOpen(true)
+    } },
     { label: "Send Message", icon: Send, onClick: () => {} },
     { label: "Assign Jobs", icon: Briefcase, onClick: () => {} },
     { label: "Remove Recruiter", icon: Trash2, onClick: () => {}, destructive: true },
@@ -594,6 +611,12 @@ export function RecruiterTable() {
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
         recruiterId={selectedRecruiterId ?? undefined}
+      />
+
+      <EditRecruiterModal
+        open={editModalOpen}
+        onOpenChange={setEditModalOpen}
+        recruiter={editingRecruiter ?? undefined}
       />
     </div>
   );
