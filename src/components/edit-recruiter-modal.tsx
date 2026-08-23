@@ -15,6 +15,7 @@ import { Select } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { useToast } from "@/components/ui/toast"
+import { recruiterRoles, departments, jobs, statusOptions } from "@/lib/recruiter-constants"
 
 export interface EditRecruiterFormData {
   fullName: string
@@ -42,38 +43,7 @@ interface EditRecruiterModalProps {
   onSave?: (data: EditRecruiterFormData) => void
 }
 
-const recruiterRoles = [
-  { id: "lead", label: "Lead Recruiter" },
-  { id: "senior", label: "Senior Recruiter" },
-  { id: "recruiter", label: "Recruiter" },
-  { id: "junior", label: "Junior Recruiter" },
-]
 
-const departments = [
-  { id: "engineering", label: "Engineering" },
-  { id: "product", label: "Product" },
-  { id: "design", label: "Design" },
-  { id: "marketing", label: "Marketing" },
-  { id: "sales", label: "Sales" },
-  { id: "operations", label: "Operations" },
-]
-
-const jobs = [
-  { id: "j1", label: "Senior Frontend Developer", detail: "Engineering" },
-  { id: "j2", label: "Backend Developer", detail: "Engineering" },
-  { id: "j3", label: "Full Stack Developer", detail: "Engineering" },
-  { id: "j4", label: "DevOps Engineer", detail: "Engineering" },
-  { id: "j5", label: "Data Engineer", detail: "Data & Analytics" },
-  { id: "j6", label: "Product Manager", detail: "Product" },
-  { id: "j7", label: "UX Designer", detail: "Design" },
-  { id: "j8", label: "Marketing Specialist", detail: "Marketing" },
-]
-
-const statusOptions = [
-  { id: "active", label: "Active" },
-  { id: "inactive", label: "Inactive" },
-  { id: "pending", label: "Pending" },
-]
 
 const placeholderRecruiter: RecruiterData = {
   id: "1",

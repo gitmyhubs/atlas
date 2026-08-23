@@ -28,6 +28,7 @@ import {
   Building2,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { roleBadgeColors, statusBadgeColors, jobStatusColors, interviewStatusColors } from "@/lib/recruiter-constants"
 
 interface RecruiterJob {
   id: string
@@ -82,30 +83,7 @@ interface RecruiterDetails {
   recentActivity: RecruiterActivity[]
 }
 
-const roleBadgeColors: Record<string, string> = {
-  "Lead Recruiter": "bg-primary/10 text-primary",
-  "Senior Recruiter": "bg-violet-soft text-violet-deep",
-  Recruiter: "bg-success/10 text-success",
-  "Junior Recruiter": "bg-cyan-soft text-cyan-deep",
-}
 
-const statusBadgeColors: Record<string, string> = {
-  Active: "bg-success/10 text-success",
-  Inactive: "bg-muted text-muted-foreground",
-  Pending: "bg-warning/10 text-warning",
-}
-
-const jobStatusColors: Record<string, string> = {
-  Open: "bg-success/10 text-success",
-  Closed: "bg-muted text-muted-foreground",
-  "On Hold": "bg-warning/10 text-warning",
-}
-
-const interviewStatusColors: Record<string, string> = {
-  Scheduled: "bg-primary/10 text-primary",
-  Completed: "bg-success/10 text-success",
-  Cancelled: "bg-destructive/10 text-destructive",
-}
 
 const mockRecruiter: RecruiterDetails = {
   id: "1",
