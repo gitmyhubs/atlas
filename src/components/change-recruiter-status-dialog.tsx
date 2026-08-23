@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
 import { useToast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
+import { recruiterStatuses, statusBadgeColors } from "@/lib/recruiter-constants"
 
 export interface ChangeStatusFormData {
   status: string
@@ -33,17 +34,7 @@ interface ChangeRecruiterStatusDialogProps {
   onSave?: (data: ChangeStatusFormData) => void
 }
 
-const recruiterStatuses = [
-  { id: "active", label: "Active" },
-  { id: "pending", label: "Pending" },
-  { id: "inactive", label: "Inactive" },
-]
 
-const statusColors: Record<string, string> = {
-  Active: "bg-success/10 text-success",
-  Pending: "bg-warning/10 text-warning",
-  Inactive: "bg-muted text-muted-foreground",
-}
 
 function getStatusId(statusLabel: string): string {
   const match = recruiterStatuses.find((s) => s.label === statusLabel)
@@ -60,7 +51,7 @@ function StatusBadge({ status }: { status: string }) {
   return (
     <Badge
       variant="outline"
-      className={cn("border-transparent font-medium", statusColors[status])}
+      className={cn("border-transparent font-medium", statusBadgeColors[status])}
     >
       {status}
     </Badge>

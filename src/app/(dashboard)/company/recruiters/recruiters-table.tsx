@@ -43,6 +43,7 @@ import {
 } from "lucide-react";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { cn } from "@/lib/utils";
+import { roleBadgeColors, statusBadgeColors } from "@/lib/recruiter-constants";
 import { RecruiterDetailsDrawer } from "@/components/dashboard/recruiter-details-drawer";
 import {
   EditRecruiterModal,
@@ -195,18 +196,7 @@ const recruiters: CompanyRecruiter[] = [
   },
 ];
 
-const roleColors: Record<string, string> = {
-  "Lead Recruiter": "bg-primary/10 text-primary",
-  "Senior Recruiter": "bg-violet-soft text-violet-deep",
-  Recruiter: "bg-success/10 text-success",
-  "Junior Recruiter": "bg-cyan-soft text-cyan-deep",
-};
 
-const statusColors: Record<string, string> = {
-  Active: "bg-success/10 text-success",
-  Inactive: "bg-muted text-muted-foreground",
-  Pending: "bg-warning/10 text-warning",
-};
 
 const roleOptions = ["Lead Recruiter", "Senior Recruiter", "Recruiter", "Junior Recruiter"];
 const statusOptions = ["Active", "Inactive", "Pending"];
@@ -497,7 +487,7 @@ export function RecruiterTable() {
                     <span
                       className={cn(
                         "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium",
-                        roleColors[recruiter.role]
+                        roleBadgeColors[recruiter.role]
                       )}
                     >
                       {recruiter.role}
@@ -505,7 +495,7 @@ export function RecruiterTable() {
                     <span
                       className={cn(
                         "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium",
-                        statusColors[recruiter.status]
+                        statusBadgeColors[recruiter.status]
                       )}
                     >
                       {recruiter.status}
@@ -566,7 +556,7 @@ export function RecruiterTable() {
                       <span
                         className={cn(
                           "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
-                          roleColors[recruiter.role]
+                          roleBadgeColors[recruiter.role]
                         )}
                       >
                         {recruiter.role}
@@ -584,7 +574,7 @@ export function RecruiterTable() {
                       <span
                         className={cn(
                           "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
-                          statusColors[recruiter.status]
+                          statusBadgeColors[recruiter.status]
                         )}
                       >
                         {recruiter.status}

@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
 import { useToast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
+import { recruiterRoles, roleBadgeColors } from "@/lib/recruiter-constants"
 
 export interface ChangeRoleFormData {
   role: string
@@ -33,19 +34,7 @@ interface ChangeRecruiterRoleModalProps {
   onSave?: (data: ChangeRoleFormData) => void
 }
 
-const recruiterRoles = [
-  { id: "lead", label: "Lead Recruiter" },
-  { id: "senior", label: "Senior Recruiter" },
-  { id: "recruiter", label: "Recruiter" },
-  { id: "junior", label: "Junior Recruiter" },
-]
 
-const roleColors: Record<string, string> = {
-  "Lead Recruiter": "bg-primary/10 text-primary",
-  "Senior Recruiter": "bg-violet-soft text-violet-deep",
-  Recruiter: "bg-success/10 text-success",
-  "Junior Recruiter": "bg-cyan-soft text-cyan-deep",
-}
 
 function getRoleId(roleLabel: string): string {
   const match = recruiterRoles.find((r) => r.label === roleLabel)
@@ -62,7 +51,7 @@ function RoleBadge({ role }: { role: string }) {
   return (
     <Badge
       variant="outline"
-      className={cn("border-transparent font-medium", roleColors[role])}
+      className={cn("border-transparent font-medium", roleBadgeColors[role])}
     >
       {role}
     </Badge>

@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { SearchInput } from "@/components/ui/search-input"
 import { Badge } from "@/components/ui/badge"
 import { Briefcase, Search } from "lucide-react"
+import { availableJobs } from "@/lib/recruiter-constants"
 
 export interface AssignJobsFormData {
   jobIds: string[]
@@ -32,18 +33,7 @@ interface AssignJobsModalProps {
   onSave?: (data: AssignJobsFormData) => void
 }
 
-const availableJobs = [
-  { id: "j1", title: "Senior Frontend Developer", department: "Engineering", type: "Full-time" },
-  { id: "j2", title: "Backend Developer", department: "Engineering", type: "Full-time" },
-  { id: "j3", title: "Full Stack Developer", department: "Engineering", type: "Full-time" },
-  { id: "j4", title: "DevOps Engineer", department: "Engineering", type: "Contract" },
-  { id: "j5", title: "Data Engineer", department: "Data & Analytics", type: "Full-time" },
-  { id: "j6", title: "Product Manager", department: "Product", type: "Full-time" },
-  { id: "j7", title: "UX Designer", department: "Design", type: "Full-time" },
-  { id: "j8", title: "Marketing Specialist", department: "Marketing", type: "Part-time" },
-  { id: "j9", title: "QA Engineer", department: "Engineering", type: "Full-time" },
-  { id: "j10", title: "Technical Writer", department: "Engineering", type: "Contract" },
-]
+
 
 const placeholderRecruiter: AssignJobsRecruiter = {
   id: "1",
