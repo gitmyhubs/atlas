@@ -35,13 +35,13 @@ import {
   SlidersHorizontal,
   ChevronDown,
   Users,
-  ExternalLink,
+  Eye,
   Edit,
-  Send,
   Briefcase,
   Trash2,
   Clock,
 } from "lucide-react";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { cn } from "@/lib/utils";
 import { RecruiterDetailsDrawer } from "@/components/dashboard/recruiter-details-drawer";
 import {
@@ -228,6 +228,8 @@ export function RecruiterTable() {
   const [changeRoleRecruiter, setChangeRoleRecruiter] = useState<ChangeRoleRecruiter | null>(null);
   const [changeStatusOpen, setChangeStatusOpen] = useState(false);
   const [changeStatusRecruiter, setChangeStatusRecruiter] = useState<ChangeStatusRecruiter | null>(null);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deletingRecruiter, setDeletingRecruiter] = useState<CompanyRecruiter | null>(null);
 
   const handleRoleToggle = (role: string) => {
     setActiveRoleFilters((prev) =>
@@ -285,51 +287,74 @@ export function RecruiterTable() {
 
   const getActionItems = (recruiter: CompanyRecruiter): ActionMenuItem[] => [
     {
-      label: "View Profile",
-      icon: ExternalLink,
+      label: "View Details",
+      icon: Eye,
       onClick: () => {
         setSelectedRecruiterId(recruiter.id);
         setDrawerOpen(true);
       },
     },
-    { label: "Edit Recruiter", icon: Edit, onClick: () => {
-      setEditingRecruiter({
-        id: recruiter.id,
-        fullName: recruiter.name,
-        email: recruiter.email,
-        role: recruiter.role.toLowerCase().replace(/ /g, "-").replace("lead-recruiter", "lead").replace("senior-recruiter", "senior").replace("junior-recruiter", "junior"),
-        department: "engineering",
-        jobIds: [],
-        status: recruiter.status.toLowerCase(),
-      })
-      setEditModalOpen(true)
-    } },
-    { label: "Send Message", icon: Send, onClick: () => {} },
-    { label: "Assign Jobs", icon: Briefcase, onClick: () => {
-      setAssignJobsRecruiter({
-        id: recruiter.id,
-        name: recruiter.name,
-        jobIds: [],
-      })
-      setAssignJobsOpen(true)
-    } },
-    { label: "Change Role", icon: Edit, onClick: () => {
-      setChangeRoleRecruiter({
-        id: recruiter.id,
-        name: recruiter.name,
-        currentRole: recruiter.role,
-      })
-      setChangeRoleOpen(true)
-    } },
-    { label: "Change Status", icon: Clock, onClick: () => {
-      setChangeStatusRecruiter({
-        id: recruiter.id,
-        name: recruiter.name,
-        currentStatus: recruiter.status,
-      })
-      setChangeStatusOpen(true)
-    } },
-    { label: "Remove Recruiter", icon: Trash2, onClick: () => {}, destructive: true },
+    {
+      label: "Edit Recruiter",
+      icon: Edit,
+      onClick: () => {
+        setEditingRecruiter({
+          id: recruiter.id,
+          fullName: recruiter.name,
+          email: recruiter.email,
+          role: recruiter.role.toLowerCase().replace(/ /g, "-").replace("lead-recruiter", "lead").replace("senior-recruiter", "senior").replace("junior-recruiter", "junior"),
+          department: "engineering",
+          jobIds: [],
+          status: recruiter.status.toLowerCase(),
+        });
+        setEditModalOpen(true);
+      },
+    },
+    {
+      label: "Assign Jobs",
+      icon: Briefcase,
+      onClick: () => {
+        setAssignJobsRecruiter({
+          id: recruiter.id,
+          name: recruiter.name,
+          jobIds: [],
+        });
+        setAssignJobsOpen(true);
+      },
+    },
+    {
+      label: "Change Role",
+      icon: Edit,
+      onClick: () => {
+        setChangeRoleRecruiter({
+          id: recruiter.id,
+          name: recruiter.name,
+          currentRole: recruiter.role,
+        });
+        setChangeRoleOpen(true);
+      },
+    },
+    {
+      label: "Change Status",
+      icon: Clock,
+      onClick: () => {
+        setChangeStatusRecruiter({
+          id: recruiter.id,
+          name: recruiter.name,
+          currentStatus: recruiter.status,
+        });
+        setChangeStatusOpen(true);
+      },
+    },
+    {
+      label: "Delete Recruiter",
+      icon: Trash2,
+      onClick: () => {
+        setDeletingRecruiter(recruiter);
+        setDeleteConfirmOpen(true);
+      },
+      destructive: true,
+    },
   ];
 
   return (
@@ -676,6 +701,23 @@ export function RecruiterTable() {
         open={changeStatusOpen}
         onOpenChange={setChangeStatusOpen}
         recruiter={changeStatusRecruiter ?? undefined}
+      />
+
+      <ConfirmationDialog
+        open={deleteConfirmOpen}
+        onOpenChange={setDeleteConfirmOpen}
+        title="Delete Recruiter"
+        description={`Are you sure you want to delete ${deletingRecruiter?.name ?? ""}? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="destructive"
+        onConfirm={() => {
+          setDeleteConfirmOpen(false);
+          setDeletingRecruiter(null);
+        }}
+        onCancel={() => {
+          setDeletingRecruiter(null);
+        }}
       />
     </div>
   );
