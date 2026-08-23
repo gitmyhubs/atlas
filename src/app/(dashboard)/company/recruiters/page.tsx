@@ -8,6 +8,7 @@ import { RecruiterTable } from "./recruiters-table";
 import { InviteRecruiterModal } from "@/components/invite-recruiter-modal";
 import { RecruiterActivity } from "@/components/dashboard/widgets/recruiter-activity";
 import { RecruiterPerformance } from "@/components/dashboard/widgets/recruiter-performance";
+import { EmptyStatesDemo } from "./_components/empty-states-demo";
 
 const recentActivity = [
   {
@@ -74,6 +75,7 @@ export default function CompanyRecruitersPage() {
         items={recentActivity}
       />
       <InviteRecruiterModal open={inviteOpen} onOpenChange={setInviteOpen} />
+      <EmptyStatesDemo onInvite={() => setInviteOpen(true)} />
     </div>
   );
 }
