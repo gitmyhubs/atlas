@@ -7,6 +7,7 @@ import { Plus } from "lucide-react";
 import { RecruiterTable } from "./recruiters-table";
 import { InviteRecruiterModal } from "@/components/invite-recruiter-modal";
 import { RecruiterActivity } from "@/components/dashboard/widgets/recruiter-activity";
+import { RecruiterPerformance } from "@/components/dashboard/widgets/recruiter-performance";
 
 const recentActivity = [
   {
@@ -66,6 +67,7 @@ export default function CompanyRecruitersPage() {
           </Button>
         }
       />
+      <RecruiterPerformance />
       <RecruiterTable />
       <RecruiterActivity
         title="Recent Activity"
