@@ -52,6 +52,10 @@ import {
   AssignJobsModal,
   type AssignJobsRecruiter,
 } from "@/components/assign-jobs-modal";
+import {
+  ChangeRecruiterRoleModal,
+  type ChangeRoleRecruiter,
+} from "@/components/change-recruiter-role-modal";
 
 interface CompanyRecruiter {
   id: string;
@@ -216,6 +220,8 @@ export function RecruiterTable() {
   const [editingRecruiter, setEditingRecruiter] = useState<RecruiterData | null>(null);
   const [assignJobsOpen, setAssignJobsOpen] = useState(false);
   const [assignJobsRecruiter, setAssignJobsRecruiter] = useState<AssignJobsRecruiter | null>(null);
+  const [changeRoleOpen, setChangeRoleOpen] = useState(false);
+  const [changeRoleRecruiter, setChangeRoleRecruiter] = useState<ChangeRoleRecruiter | null>(null);
 
   const handleRoleToggle = (role: string) => {
     setActiveRoleFilters((prev) =>
@@ -300,6 +306,14 @@ export function RecruiterTable() {
         jobIds: [],
       })
       setAssignJobsOpen(true)
+    } },
+    { label: "Change Role", icon: Edit, onClick: () => {
+      setChangeRoleRecruiter({
+        id: recruiter.id,
+        name: recruiter.name,
+        currentRole: recruiter.role,
+      })
+      setChangeRoleOpen(true)
     } },
     { label: "Remove Recruiter", icon: Trash2, onClick: () => {}, destructive: true },
   ];
@@ -636,6 +650,12 @@ export function RecruiterTable() {
         open={assignJobsOpen}
         onOpenChange={setAssignJobsOpen}
         recruiter={assignJobsRecruiter ?? undefined}
+      />
+
+      <ChangeRecruiterRoleModal
+        open={changeRoleOpen}
+        onOpenChange={setChangeRoleOpen}
+        recruiter={changeRoleRecruiter ?? undefined}
       />
     </div>
   );
