@@ -17,8 +17,6 @@ export const ROUTES = {
   candidateSettings: "/candidate/settings",
   candidateAnalytics: "/candidate/analytics",
   mockInterviews: "/candidate/mock-interviews",
-  recruiter: "/recruiter",
-  recruiterRecruiters: "/recruiter/recruiters",
   company: "/company",
   admin: "/admin",
 } as const;
@@ -44,14 +42,6 @@ export const NAV_ITEMS = {
     { label: "Resume", href: `${ROUTES.candidate}/resume` },
     { label: "Applications", href: `${ROUTES.candidate}/applications` },
     { label: "Analytics", href: `${ROUTES.candidate}/analytics` },
-  ],
-  recruiter: [
-    { label: "Overview", href: ROUTES.recruiter },
-    { label: "Pipeline", href: `${ROUTES.recruiter}/pipeline` },
-    { label: "Candidates", href: `${ROUTES.recruiter}/candidates` },
-    { label: "Recruiters", href: `${ROUTES.recruiter}/recruiters` },
-    { label: "Interviews", href: `${ROUTES.recruiter}/interviews` },
-    { label: "Assessments", href: `${ROUTES.recruiter}/assessments` },
   ],
   company: [
     { label: "Overview", href: ROUTES.company },
@@ -92,24 +82,6 @@ export const NAV_GROUPS = {
       items: [
         { label: "Resume", href: `${ROUTES.candidate}/resume` },
         { label: "Applications", href: `${ROUTES.candidate}/applications` },
-      ],
-    },
-  ],
-  recruiter: [
-    {
-      title: "Recruitment",
-      items: [
-        { label: "Overview", href: ROUTES.recruiter },
-        { label: "Pipeline", href: `${ROUTES.recruiter}/pipeline` },
-        { label: "Candidates", href: `${ROUTES.recruiter}/candidates` },
-        { label: "Recruiters", href: `${ROUTES.recruiter}/recruiters` },
-      ],
-    },
-    {
-      title: "Evaluation",
-      items: [
-        { label: "Interviews", href: `${ROUTES.recruiter}/interviews` },
-        { label: "Assessments", href: `${ROUTES.recruiter}/assessments` },
       ],
     },
   ],

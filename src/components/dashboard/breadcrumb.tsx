@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 
 const segmentLabels: Record<string, string> = {
   candidate: 'Candidate',
-  recruiter: 'Recruiter',
   company: 'Company',
   admin: 'Admin',
   settings: 'Settings',
