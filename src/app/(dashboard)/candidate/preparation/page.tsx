@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import {
   BookOpen,
   MessageSquare,
@@ -239,7 +241,7 @@ const recentlyViewed = [
   },
 ];
 
-const recommendedTopics = [
+const allRecommendedTopics = [
   {
     id: "1",
     title: "GraphQL vs REST",
@@ -268,7 +270,48 @@ const recommendedTopics = [
     icon: Star,
     difficulty: "Medium",
   },
+  {
+    id: "5",
+    title: "REST API Design Best Practices",
+    reason: "Common in full-stack interviews",
+    icon: Lightbulb,
+    difficulty: "Easy",
+  },
+  {
+    id: "6",
+    title: "Kubernetes vs Docker Swarm",
+    reason: "DevOps interview staple",
+    icon: Target,
+    difficulty: "Hard",
+  },
+  {
+    id: "7",
+    title: "CSS Grid vs Flexbox",
+    reason: "Frequently tested in frontend roles",
+    icon: Code,
+    difficulty: "Easy",
+  },
+  {
+    id: "8",
+    title: "Microservices Communication Patterns",
+    reason: "System design favorite",
+    icon: Zap,
+    difficulty: "Hard",
+  },
 ];
+
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function getInitialRecommendedTopics() {
+  return shuffleArray(allRecommendedTopics).slice(0, 4);
+}
 
 function Database({ className }: { className?: string }) {
   return (
@@ -290,13 +333,23 @@ function Database({ className }: { className?: string }) {
 }
 
 export default function PreparationPage() {
+  const router = useRouter();
+  const [recommendedTopics, setRecommendedTopics] = useState(getInitialRecommendedTopics);
+
+  const handleRefresh = useCallback(() => {
+    setRecommendedTopics(getInitialRecommendedTopics());
+  }, []);
+
   return (
     <div className="space-y-4 sm:space-y-6 overflow-x-hidden">
       <PageHeader
         title="Candidate Preparation"
         description="Prepare for interviews with curated learning resources, practice problems, and AI-powered mock sessions."
         action={
-          <Button className="min-h-11 min-w-11">
+          <Button
+            className="min-h-11 min-w-11"
+            onClick={() => router.push("/candidate/mock-interviews")}
+          >
             <Sparkles className="h-4 w-4" />
             Start AI Practice
           </Button>
@@ -309,7 +362,12 @@ export default function PreparationPage() {
           title="Learning Roadmap"
           description="Your personalized path to interview readiness"
           action={
-            <Button variant="ghost" size="sm" className="min-h-11 min-w-11">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="min-h-11 min-w-11"
+              onClick={() => router.push("/candidate/coding-practice")}
+            >
               View Full Roadmap
               <ArrowRight className="h-3 w-3" />
             </Button>
@@ -379,7 +437,12 @@ export default function PreparationPage() {
             title="Interview Questions"
             description="Common questions from recent interviews"
             action={
-              <Button variant="ghost" size="sm" className="min-h-11 min-w-11">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-11 min-w-11"
+                onClick={() => router.push("/candidate/mock-interviews")}
+              >
                 Browse All
                 <ChevronRight className="h-3 w-3" />
               </Button>
@@ -438,7 +501,12 @@ export default function PreparationPage() {
             title="Practice Problems"
             description="Sharpen your coding skills"
             action={
-              <Button variant="ghost" size="sm" className="min-h-11 min-w-11">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-11 min-w-11"
+                onClick={() => router.push("/candidate/coding-practice")}
+              >
                 View All
                 <ChevronRight className="h-3 w-3" />
               </Button>
@@ -487,6 +555,7 @@ export default function PreparationPage() {
                     variant="ghost"
                     size="sm"
                     className="shrink-0 min-h-11 min-w-11 opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                    onClick={() => router.push("/candidate/coding-practice")}
                   >
                     <Play className="h-3 w-3" />
                   </Button>
@@ -503,7 +572,11 @@ export default function PreparationPage() {
           title="AI Practice"
           description="Simulate real interview scenarios with AI-powered feedback"
           action={
-            <Button size="sm" className="min-h-11 min-w-11">
+            <Button
+              size="sm"
+              className="min-h-11 min-w-11"
+              onClick={() => router.push("/candidate/mock-interviews")}
+            >
               <Sparkles className="h-3 w-3" />
               New Session
             </Button>
@@ -511,7 +584,11 @@ export default function PreparationPage() {
         />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {aiPracticeTopics.map((topic) => (
-            <Card key={topic.id} className="group cursor-pointer transition-shadow hover:shadow-md">
+            <Card
+              key={topic.id}
+              className="group cursor-pointer transition-shadow hover:shadow-md"
+              onClick={() => router.push("/candidate/mock-interviews")}
+            >
               <CardContent className="space-y-3 p-3 sm:p-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                   <topic.icon className="h-5 w-5 text-primary" />
@@ -539,6 +616,10 @@ export default function PreparationPage() {
                   variant="outline"
                   size="sm"
                   className="w-full min-h-11"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    router.push("/candidate/mock-interviews");
+                  }}
                 >
                   Start Practice
                 </Button>
@@ -559,7 +640,7 @@ export default function PreparationPage() {
           <RecentList
             title=""
             items={recentlyViewed}
-            viewAllHref="#"
+            viewAllHref="/candidate/coding-practice"
           />
         </section>
 
@@ -569,7 +650,12 @@ export default function PreparationPage() {
             title="Recommended Topics"
             description="Personalized suggestions based on your profile"
             action={
-              <Button variant="ghost" size="sm" className="min-h-11 min-w-11">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-11 min-w-11"
+                onClick={handleRefresh}
+              >
                 Refresh
                 <TrendingUp className="h-3 w-3" />
               </Button>
@@ -609,6 +695,7 @@ export default function PreparationPage() {
                     variant="ghost"
                     size="sm"
                     className="shrink-0 min-h-11 min-w-11 opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                    onClick={() => router.push("/candidate/coding-practice")}
                   >
                     <ArrowRight className="h-3 w-3" />
                   </Button>
