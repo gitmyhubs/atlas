@@ -27,9 +27,8 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu";
 import {
   SlidersHorizontal,
@@ -205,8 +204,8 @@ const PAGE_SIZE = 8;
 
 export function RecruiterTable() {
   const [search, setSearch] = useState("");
-  const [activeRoleFilters, setActiveRoleFilters] = useState<string[]>([]);
-  const [activeStatusFilters, setActiveStatusFilters] = useState<string[]>([]);
+  const [roleFilter, setRoleFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const [page, setPage] = useState(1);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedRecruiterId, setSelectedRecruiterId] = useState<string | null>(null);
@@ -221,35 +220,26 @@ export function RecruiterTable() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [deletingRecruiter, setDeletingRecruiter] = useState<CompanyRecruiter | null>(null);
 
-  const handleRoleToggle = (role: string) => {
-    setActiveRoleFilters((prev) =>
-      prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]
-    );
-    setPage(1);
-  };
-
-  const handleStatusToggle = (status: string) => {
-    setActiveStatusFilters((prev) =>
-      prev.includes(status) ? prev.filter((s) => s !== status) : [...prev, status]
-    );
+  const handleFilterChange = (setter: (v: string) => void) => (value: string) => {
+    setter(value);
     setPage(1);
   };
 
   const handleRemoveFilter = (value: string) => {
-    setActiveRoleFilters((prev) => prev.filter((r) => r !== value));
-    setActiveStatusFilters((prev) => prev.filter((s) => s !== value));
+    if (roleFilter === value) setRoleFilter("");
+    if (statusFilter === value) setStatusFilter("");
     setPage(1);
   };
 
   const handleClearAll = () => {
-    setActiveRoleFilters([]);
-    setActiveStatusFilters([]);
+    setRoleFilter("");
+    setStatusFilter("");
     setPage(1);
   };
 
   const filterBadges: FilterOption[] = [
-    ...activeRoleFilters.map((r) => ({ label: r, value: r })),
-    ...activeStatusFilters.map((s) => ({ label: s, value: s })),
+    ...(roleFilter ? [{ label: roleFilter, value: roleFilter }] : []),
+    ...(statusFilter ? [{ label: statusFilter, value: statusFilter }] : []),
   ];
 
   const filteredRecruiters = useMemo(() => {
@@ -259,15 +249,13 @@ export function RecruiterTable() {
         recruiter.name.toLowerCase().includes(search.toLowerCase()) ||
         recruiter.email.toLowerCase().includes(search.toLowerCase());
 
-      const matchesRole =
-        activeRoleFilters.length === 0 || activeRoleFilters.includes(recruiter.role);
+      const matchesRole = !roleFilter || recruiter.role === roleFilter;
 
-      const matchesStatus =
-        activeStatusFilters.length === 0 || activeStatusFilters.includes(recruiter.status);
+      const matchesStatus = !statusFilter || recruiter.status === statusFilter;
 
       return matchesSearch && matchesRole && matchesStatus;
     });
-  }, [search, activeRoleFilters, activeStatusFilters]);
+  }, [search, roleFilter, statusFilter]);
 
   const totalPages = Math.ceil(filteredRecruiters.length / PAGE_SIZE);
   const paginatedRecruiters = filteredRecruiters.slice(
@@ -367,31 +355,31 @@ export function RecruiterTable() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="min-h-11 gap-1.5 px-3 sm:min-h-8 sm:px-2.5"
+                  className={cn(
+                    "min-h-11 gap-1.5 px-3 sm:min-h-8 sm:px-2.5",
+                    roleFilter && "border-primary/40 bg-primary/5"
+                  )}
                 >
                   <SlidersHorizontal className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-                  <span className="sm:hidden">Role</span>
-                  <span className="hidden sm:inline">Role</span>
+                  <span className="truncate max-w-20 sm:max-w-none">
+                    Role{roleFilter ? `: ${roleFilter}` : ""}
+                  </span>
                   <ChevronDown className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                 </Button>
               }
             />
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuLabel>Filter by role</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {roleOptions.map((role) => (
-                <DropdownMenuItem key={role} onClick={() => handleRoleToggle(role)}>
-                  <span
-                    className={cn(
-                      "mr-1.5 inline-block h-2 w-2 rounded-full",
-                      activeRoleFilters.includes(role)
-                        ? "bg-primary"
-                        : "bg-muted-foreground/30"
-                    )}
-                  />
-                  {role}
-                </DropdownMenuItem>
-              ))}
+              <DropdownMenuRadioGroup
+                value={roleFilter}
+                onValueChange={handleFilterChange(setRoleFilter)}
+              >
+                <DropdownMenuRadioItem value="">All Roles</DropdownMenuRadioItem>
+                {roleOptions.map((role) => (
+                  <DropdownMenuRadioItem key={role} value={role}>
+                    {role}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -401,31 +389,31 @@ export function RecruiterTable() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="min-h-11 gap-1.5 px-3 sm:min-h-8 sm:px-2.5"
+                  className={cn(
+                    "min-h-11 gap-1.5 px-3 sm:min-h-8 sm:px-2.5",
+                    statusFilter && "border-primary/40 bg-primary/5"
+                  )}
                 >
                   <SlidersHorizontal className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-                  <span className="sm:hidden">Status</span>
-                  <span className="hidden sm:inline">Status</span>
+                  <span className="truncate max-w-20 sm:max-w-none">
+                    Status{statusFilter ? `: ${statusFilter}` : ""}
+                  </span>
                   <ChevronDown className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                 </Button>
               }
             />
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuLabel>Filter by status</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {statusOptions.map((status) => (
-                <DropdownMenuItem key={status} onClick={() => handleStatusToggle(status)}>
-                  <span
-                    className={cn(
-                      "mr-1.5 inline-block h-2 w-2 rounded-full",
-                      activeStatusFilters.includes(status)
-                        ? "bg-primary"
-                        : "bg-muted-foreground/30"
-                    )}
-                  />
-                  {status}
-                </DropdownMenuItem>
-              ))}
+              <DropdownMenuRadioGroup
+                value={statusFilter}
+                onValueChange={handleFilterChange(setStatusFilter)}
+              >
+                <DropdownMenuRadioItem value="">All Statuses</DropdownMenuRadioItem>
+                {statusOptions.map((status) => (
+                  <DropdownMenuRadioItem key={status} value={status}>
+                    {status}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
