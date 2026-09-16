@@ -31,6 +31,13 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { SlidersHorizontal, ChevronDown, ExternalLink, Check, SearchX } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils";
@@ -222,6 +229,8 @@ export default function CandidateApplicationsPage() {
   const [search, setSearch] = useState("");
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [page, setPage] = useState(1);
+  const [viewDialogOpen, setViewDialogOpen] = useState(false);
+  const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
 
   const filteredApplications = useMemo(() => {
     let result = applications;
@@ -266,6 +275,11 @@ export default function CandidateApplicationsPage() {
   const handleClearAll = () => {
     setActiveFilters([]);
     setPage(1);
+  };
+
+  const handleView = (app: Application) => {
+    setSelectedApplication(app);
+    setViewDialogOpen(true);
   };
 
   const filterBadges: FilterOption[] = activeFilters.map((f) => ({
@@ -425,6 +439,7 @@ export default function CandidateApplicationsPage() {
                   variant="ghost"
                   size="sm"
                   className="min-h-11 gap-1 px-3 sm:min-h-8 sm:px-2.5"
+                  onClick={() => handleView(app)}
                 >
                   View
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -500,7 +515,7 @@ export default function CandidateApplicationsPage() {
                     <StatusBadge status={app.status} />
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="sm" className="gap-1">
+                    <Button variant="ghost" size="sm" className="gap-1" onClick={() => handleView(app)}>
                       View
                       <ExternalLink className="h-3 w-3" />
                     </Button>
@@ -574,6 +589,39 @@ export default function CandidateApplicationsPage() {
           </Pagination>
         </div>
       )}
+
+      <Dialog open={viewDialogOpen} onOpenChange={setViewDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{selectedApplication?.jobTitle}</DialogTitle>
+            <DialogDescription>
+              {selectedApplication?.company} &middot; {selectedApplication?.recruiterName}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-xs font-medium text-muted-foreground">Status</p>
+                {selectedApplication && (
+                  <StatusBadge status={selectedApplication.status} />
+                )}
+              </div>
+              <div>
+                <p className="text-xs font-medium text-muted-foreground">Current Stage</p>
+                <p className="mt-1 text-sm text-foreground">{selectedApplication?.interviewStage}</p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-muted-foreground">Applied Date</p>
+                <p className="mt-1 text-sm text-foreground">{selectedApplication?.appliedDate ? formatDate(selectedApplication.appliedDate) : ""}</p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-muted-foreground">Recruiter</p>
+                <p className="mt-1 text-sm text-foreground">{selectedApplication?.recruiterName}</p>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
