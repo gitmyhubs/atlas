@@ -18,6 +18,7 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -30,7 +31,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { SlidersHorizontal, ChevronDown, ExternalLink } from "lucide-react";
+import { SlidersHorizontal, ChevronDown, ExternalLink, Check, SearchX } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils";
 
 interface Application {
@@ -296,34 +298,62 @@ export default function CandidateApplicationsPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="min-h-11 gap-1.5 px-3 sm:min-h-8 sm:px-2.5"
+                  className={cn(
+                    "min-h-11 gap-1.5 px-3 sm:min-h-8 sm:px-2.5",
+                    activeFilters.length > 0 && "border-primary/50 bg-primary/5 text-primary"
+                  )}
                 >
                   <SlidersHorizontal className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                   <span className="sm:hidden">Filter</span>
                   <span className="hidden sm:inline">Status</span>
+                  {activeFilters.length > 0 && (
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+                      {activeFilters.length}
+                    </span>
+                  )}
                   <ChevronDown className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                 </Button>
               }
             />
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuLabel>Filter by status</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {statusOptions.map((status) => (
-                <DropdownMenuItem
-                  key={status}
-                  onClick={() => handleFilterToggle(status)}
-                >
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Filter by status</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleClearAll}>
                   <span
                     className={cn(
                       "mr-1.5 inline-block h-2 w-2 rounded-full",
-                      activeFilters.includes(status)
+                      activeFilters.length === 0
                         ? "bg-primary"
                         : "bg-muted-foreground/30"
                     )}
                   />
-                  {status}
+                  All
+                  {activeFilters.length === 0 && (
+                    <Check className="ml-auto h-3.5 w-3.5 text-primary" />
+                  )}
                 </DropdownMenuItem>
-              ))}
+                <DropdownMenuSeparator />
+                {statusOptions.map((status) => (
+                  <DropdownMenuItem
+                    key={status}
+                    onClick={() => handleFilterToggle(status)}
+                  >
+                    <span
+                      className={cn(
+                        "mr-1.5 inline-block h-2 w-2 rounded-full",
+                        activeFilters.includes(status)
+                          ? "bg-primary"
+                          : "bg-muted-foreground/30"
+                      )}
+                    />
+                    {status}
+                    {activeFilters.includes(status) && (
+                      <Check className="ml-auto h-3.5 w-3.5 text-primary" />
+                    )}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -338,9 +368,26 @@ export default function CandidateApplicationsPage() {
       {/* Mobile: Card layout */}
       <div className="md:hidden space-y-3">
         {paginatedApplications.length === 0 ? (
-          <div className="flex h-24 items-center justify-center rounded-lg border border-border bg-card text-sm text-muted-foreground">
-            No applications found.
-          </div>
+          <EmptyState
+            icon={SearchX}
+            title="No applications found"
+            description="No applications match your current filters. Try adjusting your search or filter criteria."
+            action={
+              (search || activeFilters.length > 0) && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setSearch("");
+                    setActiveFilters([]);
+                    setPage(1);
+                  }}
+                >
+                  Clear filters
+                </Button>
+              )
+            }
+          />
         ) : (
           paginatedApplications.map((app) => (
             <div
@@ -407,9 +454,28 @@ export default function CandidateApplicationsPage() {
               <TableRow>
                 <TableCell
                   colSpan={7}
-                  className="h-24 text-center text-muted-foreground"
+                  className="h-24"
                 >
-                  No applications found.
+                  <EmptyState
+                    icon={SearchX}
+                    title="No applications found"
+                    description="No applications match your current filters. Try adjusting your search or filter criteria."
+                    action={
+                      (search || activeFilters.length > 0) && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setSearch("");
+                            setActiveFilters([]);
+                            setPage(1);
+                          }}
+                        >
+                          Clear filters
+                        </Button>
+                      )
+                    }
+                  />
                 </TableCell>
               </TableRow>
             ) : (
