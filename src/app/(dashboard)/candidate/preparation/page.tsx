@@ -341,7 +341,7 @@ export default function PreparationPage() {
   }, []);
 
   return (
-    <div className="space-y-4 sm:space-y-6 overflow-x-hidden">
+    <div className="space-y-4 sm:space-y-6">
       <PageHeader
         title="Candidate Preparation"
         description="Prepare for interviews with curated learning resources, practice problems, and AI-powered mock sessions."
@@ -357,7 +357,7 @@ export default function PreparationPage() {
       />
 
       {/* Learning Roadmap */}
-      <section className="space-y-4 overflow-hidden">
+      <section className="space-y-4">
         <SectionHeader
           title="Learning Roadmap"
           description="Your personalized path to interview readiness"
@@ -373,9 +373,9 @@ export default function PreparationPage() {
             </Button>
           }
         />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 px-0.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
           {roadmapSteps.map((step) => (
-            <Card key={step.id} className="relative overflow-hidden">
+            <Card key={step.id} className="relative">
               <CardContent className="space-y-3 p-3 sm:p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -430,9 +430,9 @@ export default function PreparationPage() {
       </section>
 
       {/* Interview Questions + Practice Problems side by side */}
-      <div className="grid gap-4 overflow-hidden lg:grid-cols-2">
+      <div className="grid gap-4 px-0.5 lg:grid-cols-2">
         {/* Interview Questions */}
-        <section className="space-y-4 overflow-hidden">
+        <section className="space-y-4">
           <SectionHeader
             title="Interview Questions"
             description="Common questions from recent interviews"
@@ -448,7 +448,7 @@ export default function PreparationPage() {
               </Button>
             }
           />
-          <Card className="overflow-hidden">
+          <Card>
             <CardContent className="space-y-1 p-2 sm:p-4">
               {interviewQuestions.map((q) => (
                 <div
@@ -496,7 +496,7 @@ export default function PreparationPage() {
         </section>
 
         {/* Practice Problems */}
-        <section className="space-y-4 overflow-hidden">
+        <section className="space-y-4">
           <SectionHeader
             title="Practice Problems"
             description="Sharpen your coding skills"
@@ -512,7 +512,7 @@ export default function PreparationPage() {
               </Button>
             }
           />
-          <Card className="overflow-hidden">
+          <Card>
             <CardContent className="space-y-1 p-2 sm:p-4">
               {practiceProblems.map((problem) => (
                 <div
@@ -567,7 +567,7 @@ export default function PreparationPage() {
       </div>
 
       {/* AI Practice */}
-      <section className="space-y-4 overflow-hidden">
+      <section className="space-y-4">
         <SectionHeader
           title="AI Practice"
           description="Simulate real interview scenarios with AI-powered feedback"
@@ -582,7 +582,7 @@ export default function PreparationPage() {
             </Button>
           }
         />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 px-0.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {aiPracticeTopics.map((topic) => (
             <Card
               key={topic.id}
@@ -630,9 +630,9 @@ export default function PreparationPage() {
       </section>
 
       {/* Recently Viewed + Recommended Topics */}
-      <div className="grid gap-4 overflow-hidden lg:grid-cols-2">
+      <div className="grid gap-4 px-0.5 lg:grid-cols-2">
         {/* Recently Viewed */}
-        <section className="space-y-4 overflow-hidden">
+        <section className="space-y-4">
           <SectionHeader
             title="Recently Viewed"
             description="Continue where you left off"
@@ -645,7 +645,7 @@ export default function PreparationPage() {
         </section>
 
         {/* Recommended Topics */}
-        <section className="space-y-4 overflow-hidden">
+        <section className="space-y-4">
           <SectionHeader
             title="Recommended Topics"
             description="Personalized suggestions based on your profile"
@@ -661,7 +661,7 @@ export default function PreparationPage() {
               </Button>
             }
           />
-          <Card className="overflow-hidden">
+          <Card>
             <CardContent className="space-y-2 p-2 sm:p-4">
               {recommendedTopics.map((topic) => (
                 <div
@@ -707,12 +707,12 @@ export default function PreparationPage() {
       </div>
 
       {/* Progress Tracker */}
-      <section className="space-y-4 overflow-hidden">
+      <section className="space-y-4">
         <SectionHeader
           title="Progress Tracker"
           description="Your overall preparation metrics"
         />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 px-0.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           <ProgressCard
             title="Overall Completion"
             value={62}
@@ -740,7 +740,7 @@ export default function PreparationPage() {
         </div>
 
         {/* Weekly Summary */}
-        <Card className="overflow-hidden">
+        <Card>
           <CardHeader>
             <CardTitle className="text-sm font-medium">Weekly Summary</CardTitle>
           </CardHeader>
