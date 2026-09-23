@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Calendar,
   Clock,
@@ -233,13 +233,20 @@ function formatDateKey(year: number, month: number, day: number): string {
 }
 
 export default function CandidateCalendarPage() {
-  const today = new Date();
-  const [currentMonth, setCurrentMonth] = useState(today.getMonth());
-  const [currentYear, setCurrentYear] = useState(today.getFullYear());
+  const [currentMonth, setCurrentMonth] = useState<number | null>(null);
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+  const [today, setToday] = useState<Date | null>(null);
+
+  useEffect(() => {
+    const now = new Date();
+    setToday(now);
+    setCurrentMonth(now.getMonth());
+    setCurrentYear(now.getFullYear());
+  }, []);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
-  const daysInMonth = getDaysInMonth(currentYear, currentMonth);
-  const firstDay = getFirstDayOfMonth(currentYear, currentMonth);
+  const daysInMonth = currentMonth !== null && currentYear !== null ? getDaysInMonth(currentYear, currentMonth) : 31;
+  const firstDay = currentMonth !== null && currentYear !== null ? getFirstDayOfMonth(currentYear, currentMonth) : 0;
 
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
@@ -256,6 +263,7 @@ export default function CandidateCalendarPage() {
   const reminders = calendarEvents.filter((e) => e.type === "reminder");
 
   const getEventsForDay = (day: number): CalendarEvent[] => {
+    if (currentYear === null || currentMonth === null) return [];
     const dateKey = formatDateKey(currentYear, currentMonth, day);
     return calendarEvents.filter((e) => e.date === dateKey);
   };
@@ -265,6 +273,7 @@ export default function CandidateCalendarPage() {
     : [];
 
   const navigateMonth = (direction: "prev" | "next") => {
+    if (currentMonth === null || currentYear === null) return;
     if (direction === "prev") {
       if (currentMonth === 0) {
         setCurrentMonth(11);
@@ -284,6 +293,7 @@ export default function CandidateCalendarPage() {
   };
 
   const goToToday = () => {
+    if (today === null) return;
     setCurrentMonth(today.getMonth());
     setCurrentYear(today.getFullYear());
     setSelectedDate(formatDateKey(today.getFullYear(), today.getMonth(), today.getDate()));
@@ -341,7 +351,7 @@ export default function CandidateCalendarPage() {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base font-semibold">
-                  {monthNames[currentMonth]} {currentYear}
+                  {currentMonth !== null ? monthNames[currentMonth] : ''} {currentYear ?? ''}
                 </CardTitle>
                 <div className="flex items-center gap-1">
                   <Button
@@ -376,9 +386,14 @@ export default function CandidateCalendarPage() {
                     return <div key={`empty-${index}`} className="min-h-11 sm:h-20" />;
                   }
 
+                  if (currentYear === null || currentMonth === null) {
+                    return <div key={`loading-${index}`} className="min-h-11 sm:h-20" />;
+                  }
+
                   const dateKey = formatDateKey(currentYear, currentMonth, day);
                   const dayEvents = getEventsForDay(day);
                   const isToday =
+                    today !== null &&
                     day === today.getDate() &&
                     currentMonth === today.getMonth() &&
                     currentYear === today.getFullYear();

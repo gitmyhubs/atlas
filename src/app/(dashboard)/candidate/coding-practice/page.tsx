@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Play,
   Clock,
@@ -190,6 +190,16 @@ function formatDate(dateStr: string): string {
     day: "numeric",
     year: "numeric",
   });
+}
+
+function FormattedDate({ dateStr }: { dateStr: string }) {
+  const [formatted, setFormatted] = useState<string>(dateStr);
+
+  useEffect(() => {
+    setFormatted(formatDate(dateStr));
+  }, [dateStr]);
+
+  return <>{formatted}</>;
 }
 
 export default function CandidateCodingPracticePage() {
@@ -565,7 +575,7 @@ export default function CandidateCodingPracticePage() {
                         <span>{challenge.timeLimit} min</span>
                         <span className="text-border">|</span>
                         <span>
-                          {challenge.completedAt ? formatDate(challenge.completedAt) : "—"}
+                          {challenge.completedAt ? <FormattedDate dateStr={challenge.completedAt} /> : "—"}
                         </span>
                       </div>
 
@@ -656,7 +666,7 @@ export default function CandidateCodingPracticePage() {
                         <TableCell>
                           <span className="text-xs text-muted-foreground">
                             {challenge.completedAt
-                              ? formatDate(challenge.completedAt)
+                              ? <FormattedDate dateStr={challenge.completedAt} />
                               : "—"}
                           </span>
                         </TableCell>
