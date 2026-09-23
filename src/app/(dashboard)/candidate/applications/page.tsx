@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { PageHeader } from "@/components/ui/page-header";
 
 import {
@@ -192,9 +192,8 @@ const statusOptions = [
 
 const PAGE_SIZE = 5;
 
-function formatDate(dateStr: string): string {
+function formatDate(dateStr: string, now: Date): string {
   const date = new Date(dateStr);
-  const now = new Date();
   const diffMs = now.getTime() - date.getTime();
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
@@ -231,6 +230,11 @@ export default function CandidateApplicationsPage() {
   const [page, setPage] = useState(1);
   const [viewDialogOpen, setViewDialogOpen] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+  }, []);
 
   const filteredApplications = useMemo(() => {
     let result = applications;
@@ -430,7 +434,7 @@ export default function CandidateApplicationsPage() {
                 </div>
                 <div className="min-w-0">
                   <span className="text-muted-foreground/60">Applied</span>
-                  <p className="truncate font-medium text-foreground/80">{formatDate(app.appliedDate)}</p>
+                  <p className="truncate font-medium text-foreground/80">{now ? formatDate(app.appliedDate, now) : app.appliedDate}</p>
                 </div>
               </div>
 
@@ -509,7 +513,7 @@ export default function CandidateApplicationsPage() {
                     <span className="block truncate">{app.recruiterName}</span>
                   </TableCell>
                   <TableCell className="hidden min-w-0 text-xs text-muted-foreground xl:table-cell">
-                    <span className="block truncate">{formatDate(app.appliedDate)}</span>
+                    <span className="block truncate">{now ? formatDate(app.appliedDate, now) : app.appliedDate}</span>
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={app.status} />
@@ -612,7 +616,7 @@ export default function CandidateApplicationsPage() {
               </div>
               <div>
                 <p className="text-xs font-medium text-muted-foreground">Applied Date</p>
-                <p className="mt-1 text-sm text-foreground">{selectedApplication?.appliedDate ? formatDate(selectedApplication.appliedDate) : ""}</p>
+                <p className="mt-1 text-sm text-foreground">{selectedApplication?.appliedDate && now ? formatDate(selectedApplication.appliedDate, now) : ""}</p>
               </div>
               <div>
                 <p className="text-xs font-medium text-muted-foreground">Recruiter</p>

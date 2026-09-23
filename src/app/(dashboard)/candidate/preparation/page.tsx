@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   BookOpen,
@@ -310,7 +310,7 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 function getInitialRecommendedTopics() {
-  return shuffleArray(allRecommendedTopics).slice(0, 4);
+  return allRecommendedTopics.slice(0, 4);
 }
 
 function Database({ className }: { className?: string }) {
@@ -335,9 +335,15 @@ function Database({ className }: { className?: string }) {
 export default function PreparationPage() {
   const router = useRouter();
   const [recommendedTopics, setRecommendedTopics] = useState(getInitialRecommendedTopics);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    setRecommendedTopics(shuffleArray(allRecommendedTopics).slice(0, 4));
+  }, []);
 
   const handleRefresh = useCallback(() => {
-    setRecommendedTopics(getInitialRecommendedTopics());
+    setRecommendedTopics(shuffleArray(allRecommendedTopics).slice(0, 4));
   }, []);
 
   return (

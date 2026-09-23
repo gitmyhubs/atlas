@@ -33,7 +33,7 @@ import {
   TrendingUp,
   Trophy,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 type AssessmentStatus = 'upcoming' | 'in_progress' | 'completed' | 'expired';
 
@@ -196,9 +196,8 @@ function getScoreColor(score: number): string {
   return 'text-error';
 }
 
-function formatDate(dateStr: string): string {
+function formatDate(dateStr: string, now: Date): string {
   const date = new Date(dateStr);
-  const now = new Date();
   const diffMs = now.getTime() - date.getTime();
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
@@ -216,9 +215,8 @@ function formatDate(dateStr: string): string {
   });
 }
 
-function getDueDateLabel(dateStr: string): string {
+function getDueDateLabel(dateStr: string, now: Date): string {
   const date = new Date(dateStr);
-  const now = new Date();
   const diffMs = date.getTime() - now.getTime();
   const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 
@@ -233,6 +231,11 @@ export default function CandidateAssessmentsPage() {
   const [activeTab, setActiveTab] = useState<'upcoming' | 'history'>(
     'upcoming',
   );
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+  }, []);
 
   const upcomingAssessments = assessments.filter(
     (a) => a.status === 'upcoming' || a.status === 'in_progress',
@@ -391,7 +394,7 @@ export default function CandidateAssessmentsPage() {
                         </div>
                         <div className='col-span-2 flex items-center gap-1.5 text-muted-foreground'>
                           <Calendar className='h-3.5 w-3.5 shrink-0' />
-                          <span>{getDueDateLabel(assessment.dueDate)}</span>
+                          <span>{now ? getDueDateLabel(assessment.dueDate, now) : assessment.dueDate}</span>
                         </div>
                       </div>
 
@@ -452,7 +455,7 @@ export default function CandidateAssessmentsPage() {
                       {assessment.duration}
                     </span>
                     <span className='text-border'>|</span>
-                    <span>{formatDate(assessment.scheduledDate)}</span>
+                    <span>{now ? formatDate(assessment.scheduledDate, now) : assessment.scheduledDate}</span>
                   </div>
                   <div className='flex items-center justify-between'>
                     <Badge
@@ -557,7 +560,7 @@ export default function CandidateAssessmentsPage() {
                       </TableCell>
                       <TableCell>
                         <span className='text-xs text-muted-foreground'>
-                          {formatDate(assessment.scheduledDate)}
+                          {now ? formatDate(assessment.scheduledDate, now) : assessment.scheduledDate}
                         </span>
                       </TableCell>
                       <TableCell className='text-right'>
