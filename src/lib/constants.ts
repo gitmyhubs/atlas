@@ -18,7 +18,9 @@ export const ROUTES = {
   candidateAnalytics: "/candidate/analytics",
   mockInterviews: "/candidate/mock-interviews",
   company: "/company",
+  companySettings: "/company/settings",
   admin: "/admin",
+  adminSettings: "/admin/settings",
 } as const;
 
 export const NAV_ITEMS = {
@@ -108,7 +110,7 @@ export const NAV_GROUPS = {
     {
       title: "General",
       items: [
-        { label: "Settings", href: `${ROUTES.company}/settings` },
+        { label: "Settings", href: ROUTES.companySettings },
       ],
     },
   ],
@@ -126,6 +128,12 @@ export const NAV_GROUPS = {
       items: [
         { label: "Subscriptions", href: `${ROUTES.admin}/subscriptions` },
         { label: "System", href: `${ROUTES.admin}/system` },
+      ],
+    },
+    {
+      title: "General",
+      items: [
+        { label: "Settings", href: ROUTES.adminSettings },
       ],
     },
   ],
