@@ -209,10 +209,27 @@ export function Sidebar({ open, onToggle, onClose, groups, workspace, user, isMo
             <Link
               href={ROUTES.candidateSettings}
               onClick={isMobile ? onClose : undefined}
-              className="flex min-h-11 items-center gap-3 rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className={cn(
+                "flex min-h-11 items-center gap-3 rounded-md px-2.5 py-2 text-sm font-medium transition-colors",
+                pathname === ROUTES.candidateSettings ||
+                  pathname.startsWith(`${ROUTES.candidateSettings}/`)
+                  ? "bg-primary/5 text-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+              aria-current={
+                pathname === ROUTES.candidateSettings ||
+                pathname.startsWith(`${ROUTES.candidateSettings}/`)
+                  ? "page"
+                  : undefined
+              }
             >
               <Settings className="h-4 w-4 shrink-0" />
               {open && <span>Settings</span>}
+              {open &&
+                (pathname === ROUTES.candidateSettings ||
+                  pathname.startsWith(`${ROUTES.candidateSettings}/`)) && (
+                  <div className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                )}
             </Link>
           )}
           {user && (
