@@ -86,6 +86,12 @@ export const NAV_GROUPS = {
         { label: "Applications", href: `${ROUTES.candidate}/applications` },
       ],
     },
+    {
+      title: "General",
+      items: [
+        { label: "Settings", href: ROUTES.candidateSettings },
+      ],
+    },
   ],
   company: [
     {
