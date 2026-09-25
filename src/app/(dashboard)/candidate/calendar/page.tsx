@@ -238,10 +238,14 @@ export default function CandidateCalendarPage() {
   const [today, setToday] = useState<Date | null>(null);
 
   useEffect(() => {
-    const now = new Date();
-    setToday(now);
-    setCurrentMonth(now.getMonth());
-    setCurrentYear(now.getFullYear());
+    const timeoutId = window.setTimeout(() => {
+      const now = new Date();
+      setToday(now);
+      setCurrentMonth(now.getMonth());
+      setCurrentYear(now.getFullYear());
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
 

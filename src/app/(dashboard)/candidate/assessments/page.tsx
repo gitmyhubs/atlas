@@ -234,7 +234,11 @@ export default function CandidateAssessmentsPage() {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    setNow(new Date());
+    const timeoutId = window.setTimeout(() => {
+      setNow(new Date());
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const upcomingAssessments = assessments.filter(

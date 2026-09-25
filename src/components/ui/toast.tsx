@@ -17,6 +17,9 @@ interface ToastContextValue {
 }
 
 const ToastContext = React.createContext<ToastContextValue | null>(null)
+const subscribe = () => () => undefined
+const getClientSnapshot = () => true
+const getServerSnapshot = () => false
 
 function useToast() {
   const context = React.useContext(ToastContext)
@@ -28,11 +31,11 @@ function useToast() {
 
 function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = React.useState<Toast[]>([])
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = React.useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  )
 
   const toast = React.useCallback(
     (message: string, options?: { variant?: "default" | "success" }) => {
