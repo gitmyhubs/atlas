@@ -335,11 +335,12 @@ function Database({ className }: { className?: string }) {
 export default function PreparationPage() {
   const router = useRouter();
   const [recommendedTopics, setRecommendedTopics] = useState(getInitialRecommendedTopics);
-  const [isMounted, setIsMounted] = useState(false);
-
   useEffect(() => {
-    setIsMounted(true);
-    setRecommendedTopics(shuffleArray(allRecommendedTopics).slice(0, 4));
+    const timeoutId = window.setTimeout(() => {
+      setRecommendedTopics(shuffleArray(allRecommendedTopics).slice(0, 4));
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const handleRefresh = useCallback(() => {

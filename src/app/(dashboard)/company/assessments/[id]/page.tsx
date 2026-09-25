@@ -36,12 +36,10 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { AssignCandidatesModal } from "@/components/assign-candidates-modal";
 import { CreateAssessmentModal, type AssessmentFormData } from "@/components/create-assessment-modal";
-import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 

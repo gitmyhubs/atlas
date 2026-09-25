@@ -196,7 +196,11 @@ function FormattedDate({ dateStr }: { dateStr: string }) {
   const [formatted, setFormatted] = useState<string>(dateStr);
 
   useEffect(() => {
-    setFormatted(formatDate(dateStr));
+    const timeoutId = window.setTimeout(() => {
+      setFormatted(formatDate(dateStr));
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [dateStr]);
 
   return <>{formatted}</>;
