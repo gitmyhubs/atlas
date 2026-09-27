@@ -51,7 +51,7 @@ type SettingsSection =
 const sections: readonly SettingsSectionDefinition[] = [
   {
     id: "profile",
-    label: "Profile Settings",
+    label: "Profile",
     title: "Profile information",
     description: "Update your personal information and how others see you.",
     icon: User,
@@ -86,14 +86,14 @@ const sections: readonly SettingsSectionDefinition[] = [
   },
   {
     id: "connected-accounts",
-    label: "Connected Accounts",
+    label: "Connected accounts",
     title: "Connected accounts",
     description: "Manage linked third-party accounts and services.",
     icon: Link2,
   },
   {
     id: "delete-account",
-    label: "Delete Account",
+    label: "Delete account",
     title: "Delete account",
     description: "Permanently remove your account and its associated data.",
     icon: Trash2,
@@ -161,9 +161,9 @@ function ProfileSection() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Profile information</CardTitle>
+        <CardTitle>Personal details</CardTitle>
         <CardDescription>
-          Update your personal information and how others see you.
+          Keep your contact information and professional headline current.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 sm:space-y-6">
@@ -560,9 +560,9 @@ function ConnectedAccountsSection() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Connected accounts</CardTitle>
+        <CardTitle>Linked providers</CardTitle>
         <CardDescription>
-          Manage your linked third-party accounts and services.
+          Link an account to speed up sign-in and keep your profile verified.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -624,10 +624,10 @@ function ConnectedAccountsSection() {
 function DeleteAccountSection() {
   return (
     <SettingsDangerZone
-      title="Delete account"
-      description="Permanently delete your account and all associated data. This action cannot be undone."
+      title="Permanent deletion"
+      description="Deleting your account is permanent. This action cannot be undone."
       warningTitle="Warning: This is irreversible"
-      warningDescription="Deleting your account would remove your profile information, applications, interview history, and assessment results. This preview does not delete data."
+      warningDescription="Your profile, applications, interview history, and assessment results would all be removed. This preview does not delete data."
       actionLabel="Delete account"
       confirmationText="DELETE"
       toastMessage="Account deletion simulated locally."
