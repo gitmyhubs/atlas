@@ -1,6 +1,5 @@
 "use client"
 
-import { useRef } from "react"
 import type { FormEvent } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -26,7 +25,6 @@ export function SettingsForm({
   feedbackMessage = "Changes saved locally.",
   ...props
 }: SettingsFormProps) {
-  const formRef = useRef<HTMLFormElement>(null)
   const { toast } = useToast()
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -35,14 +33,8 @@ export function SettingsForm({
     toast(feedbackMessage, { variant: "success" })
   }
 
-  const handleCancel = () => {
-    onCancel?.()
-    formRef.current?.reset()
-  }
-
   return (
     <form
-      ref={formRef}
       onSubmit={handleSubmit}
       className={cn("space-y-4", className)}
       {...props}
@@ -52,7 +44,7 @@ export function SettingsForm({
         <Button
           type="button"
           variant="outline"
-          onClick={handleCancel}
+          onClick={onCancel}
           className="min-h-11 w-full sm:w-auto"
         >
           {cancelLabel}

@@ -35,26 +35,24 @@ export function SettingsLayout({
 }: SettingsLayoutProps) {
   const navRef = useRef<HTMLElement>(null)
   const headingId = useId()
-  const activeSectionDefinition = sections.find(
-    (section) => section.id === activeSection
-  )
+  const activeSectionDefinition =
+    sections.find((section) => section.id === activeSection) ?? sections[0]
+  const resolvedSectionId = activeSectionDefinition?.id ?? activeSection
 
   useEffect(() => {
-    const buttons = navRef.current?.querySelectorAll<HTMLButtonElement>(
-      "[data-settings-section]"
+    const nav = navRef.current
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return
+
+    const activeButton = nav.querySelector<HTMLButtonElement>(
+      `[data-settings-section="${resolvedSectionId}"]`
     )
-    const activeButton = buttons
-      ? Array.from(buttons).find(
-          (button) => button.dataset.settingsSection === activeSection
-        )
-      : undefined
 
     activeButton?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
       inline: "center",
     })
-  }, [activeSection])
+  }, [resolvedSectionId])
 
   if (!activeSectionDefinition) {
     return null
@@ -73,7 +71,7 @@ export function SettingsLayout({
           <ul className="flex gap-0.5 lg:flex-col lg:space-y-0.5" role="list">
             {sections.map((section) => {
               const Icon = section.icon
-              const isActive = section.id === activeSection
+              const isActive = section.id === resolvedSectionId
 
               return (
                 <li key={section.id} className="shrink-0">

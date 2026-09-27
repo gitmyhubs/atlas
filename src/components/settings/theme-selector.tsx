@@ -1,5 +1,6 @@
 "use client"
 
+import { useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 import { Monitor, Moon, Sun } from "lucide-react"
 
@@ -20,6 +21,10 @@ const themes = [
   { value: "system", label: "System", icon: Monitor },
 ] as const
 
+const subscribe = () => () => undefined
+const getClientSnapshot = () => true
+const getServerSnapshot = () => false
+
 interface ThemeSelectorProps {
   compactMode?: boolean
   onCompactModeChange?: (compact: boolean) => void
@@ -30,6 +35,16 @@ export function ThemeSelector({
   onCompactModeChange,
 }: ThemeSelectorProps) {
   const { theme, setTheme } = useTheme()
+
+  // next-themes resolves the stored theme during the first client render, so the
+  // server and client would otherwise disagree on the selected option.
+  const mounted = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  )
+
+  const resolvedTheme = mounted ? theme : undefined
 
   return (
     <div className="space-y-6">
@@ -48,7 +63,7 @@ export function ThemeSelector({
           >
             {themes.map((option) => {
               const Icon = option.icon
-              const isActive = theme === option.value
+              const isActive = resolvedTheme === option.value
 
               return (
                 <button

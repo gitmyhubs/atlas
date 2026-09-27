@@ -8,6 +8,7 @@ import {
   Laptop,
   Lock,
   Monitor,
+  Palette,
   ShieldCheck,
   Smartphone,
   User,
@@ -40,7 +41,12 @@ import { useToast } from "@/components/ui/toast";
 import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-type SettingsSection = "platform" | "account" | "notifications" | "security";
+type SettingsSection =
+  | "platform"
+  | "account"
+  | "notifications"
+  | "appearance"
+  | "security";
 
 const sections: readonly SettingsSectionDefinition[] = [
   {
@@ -66,6 +72,14 @@ const sections: readonly SettingsSectionDefinition[] = [
     description:
       "Choose which administrative events reach you and how you are notified.",
     icon: Bell,
+  },
+  {
+    id: "appearance",
+    label: "Appearance",
+    title: "Appearance",
+    description:
+      "Choose how Atlas looks and how the interface is displayed.",
+    icon: Palette,
   },
   {
     id: "security",
@@ -148,7 +162,6 @@ function PlatformSection() {
 
   return (
     <SettingsForm
-      className="space-y-4 sm:space-y-6"
       onSave={save}
       onCancel={cancel}
       saveLabel="Save platform settings"
@@ -218,8 +231,26 @@ function PlatformSection() {
           </div>
         </CardContent>
       </Card>
+    </SettingsForm>
+  );
+}
 
-      <ThemeSelector />
+function AppearanceSection() {
+  const { values: display, setValues: setDisplay, save, cancel } =
+    useSettingsDraft({ compactMode: false });
+
+  return (
+    <SettingsForm
+      onSave={save}
+      onCancel={cancel}
+      feedbackMessage="Appearance preferences saved locally."
+    >
+      <ThemeSelector
+        compactMode={display.compactMode}
+        onCompactModeChange={(compactMode) =>
+          setDisplay((current) => ({ ...current, compactMode }))
+        }
+      />
     </SettingsForm>
   );
 }
@@ -324,7 +355,7 @@ function AccountSection() {
             </SettingsRow>
           ))}
 
-          <div className="space-y-2">
+          <div className="space-y-2 sm:max-w-xs">
             <Label htmlFor="admin-date-format">Date format</Label>
             <Select
               id="admin-date-format"
@@ -335,7 +366,6 @@ function AccountSection() {
                   dateFormat: event.target.value,
                 }))
               }
-              className="sm:max-w-xs"
             >
               <option value="mmm-d-yyyy">Mar 4, 2026</option>
               <option value="d-mmm-yyyy">4 Mar 2026</option>
@@ -727,7 +757,7 @@ function SecuritySection() {
               />
             </SettingsRow>
 
-            <div className="space-y-2">
+            <div className="space-y-2 sm:max-w-xs">
               <Label htmlFor="admin-session-timeout">
                 Sign out inactive sessions
               </Label>
@@ -740,7 +770,6 @@ function SecuritySection() {
                     sessionTimeout: event.target.value,
                   }))
                 }
-                className="sm:max-w-xs"
               >
                 <option value="15">After 15 minutes</option>
                 <option value="30">After 30 minutes</option>
@@ -831,6 +860,8 @@ function renderSection(section: SettingsSection) {
       return <AccountSection />;
     case "notifications":
       return <NotificationsSection />;
+    case "appearance":
+      return <AppearanceSection />;
     case "security":
       return <SecuritySection />;
   }

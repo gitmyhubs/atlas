@@ -892,7 +892,7 @@ function SecuritySection() {
               />
             </SettingsRow>
 
-            <div className="space-y-2">
+            <div className="space-y-2 sm:max-w-xs">
               <Label htmlFor="workspace-session-timeout">
                 Sign out inactive sessions
               </Label>
@@ -905,7 +905,6 @@ function SecuritySection() {
                     sessionTimeout: event.target.value,
                   }))
                 }
-                className="sm:max-w-xs"
               >
                 <option value="15">After 15 minutes</option>
                 <option value="30">After 30 minutes</option>
