@@ -3,6 +3,7 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
 
 const segmentLabels: Record<string, string> = {
   candidate: 'Candidate',
@@ -49,34 +50,32 @@ export function Breadcrumb() {
   });
 
   return (
-    <nav
-      className='flex min-w-0 items-center gap-1 text-sm'
-      aria-label='Breadcrumb'
-    >
+    <nav className='min-w-0 text-sm' aria-label='Breadcrumb'>
       <ol className='flex min-w-0 items-center gap-1'>
         {items.map((item, index) => (
           <li
             key={item.href}
-            className={
-              item.isLast
-                ? 'flex min-w-0 items-center gap-1'
-                : 'hidden items-center gap-1 sm:flex'
-            }
+            className={cn(
+              'min-w-0 items-center gap-1',
+              item.isLast ? 'flex' : 'hidden sm:flex'
+            )}
           >
             {index > 0 && (
-              <ChevronRight className='hidden h-3 w-3 shrink-0 text-muted-foreground sm:block' />
+              <ChevronRight className='hidden h-3.5 w-3.5 shrink-0 text-muted-foreground sm:block' />
             )}
             {item.isLast ? (
               <span
                 className='truncate font-medium text-foreground'
                 aria-current='page'
+                title={item.label}
               >
                 {item.label}
               </span>
             ) : (
               <Link
                 href={item.href}
-                className='whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground'
+                className='truncate text-muted-foreground transition-colors hover:text-foreground'
+                title={item.label}
               >
                 {item.label}
               </Link>
