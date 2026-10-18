@@ -49,21 +49,34 @@ export function Breadcrumb() {
   });
 
   return (
-    <nav className='flex items-center gap-1 text-sm' aria-label='Breadcrumb'>
-      <ol className='flex items-center gap-1'>
+    <nav
+      className='flex min-w-0 items-center gap-1 text-sm'
+      aria-label='Breadcrumb'
+    >
+      <ol className='flex min-w-0 items-center gap-1'>
         {items.map((item, index) => (
-          <li key={item.href} className='flex items-center gap-1'>
+          <li
+            key={item.href}
+            className={
+              item.isLast
+                ? 'flex min-w-0 items-center gap-1'
+                : 'hidden items-center gap-1 sm:flex'
+            }
+          >
             {index > 0 && (
-              <ChevronRight className='h-3 w-3 text-muted-foreground' />
+              <ChevronRight className='hidden h-3 w-3 shrink-0 text-muted-foreground sm:block' />
             )}
             {item.isLast ? (
-              <span className='font-medium text-foreground' aria-current='page'>
+              <span
+                className='truncate font-medium text-foreground'
+                aria-current='page'
+              >
                 {item.label}
               </span>
             ) : (
               <Link
                 href={item.href}
-                className='text-muted-foreground transition-colors hover:text-foreground'
+                className='whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground'
               >
                 {item.label}
               </Link>
