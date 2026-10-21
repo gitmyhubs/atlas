@@ -58,7 +58,7 @@ export function DashboardShell({
           !isMobile && open && "ml-65"
         )}
       >
-        <Header onMenuToggle={toggle} />
+        <Header onMenuToggle={toggle} user={user} />
 
         <main
           className="flex-1 overflow-x-hidden p-3 sm:p-4 md:p-6"

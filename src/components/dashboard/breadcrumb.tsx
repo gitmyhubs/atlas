@@ -28,12 +28,26 @@ const segmentLabels: Record<string, string> = {
   system: 'System',
   calendar: 'Calendar',
   messages: 'Messages',
-  'coding-assessment': 'Coding Practice',
+  'coding-practice': 'Coding Practice',
   'mock-interviews': 'Mock Interviews',
   preparation: 'Preparation',
   profile: 'Profile',
   documents: 'Documents',
+  departments: 'Departments',
+  recruiters: 'Recruiters',
+  results: 'Results',
 };
+
+function formatSegment(segment: string) {
+  return (
+    segmentLabels[segment] ??
+    segment
+      .split('-')
+      .filter(Boolean)
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ')
+  );
+}
 
 export function Breadcrumb() {
   const pathname = usePathname();
@@ -43,7 +57,7 @@ export function Breadcrumb() {
 
   const items = segments.map((segment, index) => {
     const href = '/' + segments.slice(0, index + 1).join('/');
-    const label = segmentLabels[segment] || segment;
+    const label = formatSegment(segment);
     const isLast = index === segments.length - 1;
 
     return { href, label, isLast };
