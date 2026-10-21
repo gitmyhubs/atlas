@@ -5,12 +5,14 @@ import { Breadcrumb } from "@/components/dashboard/breadcrumb";
 import { NotificationButton } from "@/components/dashboard/notification-button";
 import { UserMenu } from "@/components/dashboard/user-menu";
 import { Button } from "@/components/ui/button";
+import type { UserProfile } from "@/lib/types";
 
 interface HeaderProps {
   onMenuToggle: () => void;
+  user?: UserProfile;
 }
 
-export function Header({ onMenuToggle }: HeaderProps) {
+export function Header({ onMenuToggle, user }: HeaderProps) {
   return (
     <header
       className="sticky top-0 z-30 border-b border-border bg-card/80 px-3 backdrop-blur-md sm:px-4 md:px-6"
@@ -33,7 +35,7 @@ export function Header({ onMenuToggle }: HeaderProps) {
 
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           <NotificationButton />
-          <UserMenu />
+          <UserMenu user={user} />
         </div>
       </div>
     </header>

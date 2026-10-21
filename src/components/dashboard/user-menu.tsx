@@ -11,8 +11,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import type { UserProfile } from "@/lib/types";
 
-export function UserMenu() {
+interface UserMenuProps {
+  user?: UserProfile;
+}
+
+export function UserMenu({ user }: UserMenuProps) {
+  const name = user?.name ?? "John Doe";
+  const email = user?.email ?? "john@example.com";
+  const initials = user?.initials ?? "JD";
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -24,18 +33,18 @@ export function UserMenu() {
         }
       >
         <Avatar size="sm">
-          <AvatarFallback>JD</AvatarFallback>
+          <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>
         <span className="hidden font-medium text-foreground sm:inline-block">
-          John Doe
+          {name}
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel>
           <div className="flex flex-col">
-            <span className="text-sm font-medium">John Doe</span>
+            <span className="text-sm font-medium">{name}</span>
             <span className="text-xs font-normal text-muted-foreground">
-              john@example.com
+              {email}
             </span>
           </div>
         </DropdownMenuLabel>
