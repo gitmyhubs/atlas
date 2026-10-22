@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
-import { NAV_GROUPS } from "@/lib/constants";
+import { COMPANY_USER_PROFILE, NAV_GROUPS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Company Dashboard",
@@ -16,12 +16,7 @@ export default function CompanyLayout({
     <DashboardShell
       groups={NAV_GROUPS.company}
       workspace={{ name: "Atlas Workspace", plan: "Pro" }}
-      user={{
-        name: "Jane Smith",
-        email: "jane@example.com",
-        initials: "JS",
-        role: "company",
-      }}
+      user={COMPANY_USER_PROFILE}
     >
       {children}
     </DashboardShell>
