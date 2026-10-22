@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
-import { NAV_GROUPS } from "@/lib/constants";
+import { ADMIN_USER_PROFILE, NAV_GROUPS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -16,12 +16,7 @@ export default function AdminLayout({
     <DashboardShell
       groups={NAV_GROUPS.admin}
       workspace={{ name: "Atlas Admin", plan: "Enterprise" }}
-      user={{
-        name: "Admin User",
-        email: "admin@atlas.dev",
-        initials: "AU",
-        role: "admin",
-      }}
+      user={ADMIN_USER_PROFILE}
     >
       {children}
     </DashboardShell>
