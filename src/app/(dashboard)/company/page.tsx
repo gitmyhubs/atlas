@@ -9,7 +9,6 @@ import {
   Plus,
   UserPlus,
   FileText,
-  MessageSquare,
   CheckCircle,
   ArrowRight,
   Target,
@@ -297,13 +296,13 @@ const quickActions = [
   },
   {
     label: "Review Apps",
-    href: "/company/applications",
+    href: "/company/candidates",
     icon: FileText,
     description: "12 pending",
   },
   {
     label: "Schedule",
-    href: "/company/calendar",
+    href: "/company/interviews",
     icon: Calendar,
     description: "Interviews",
   },
@@ -320,10 +319,10 @@ const quickActions = [
     description: "Insights",
   },
   {
-    label: "Messages",
-    href: "/company/messages",
-    icon: MessageSquare,
-    description: "3 unread",
+    label: "Recruiters",
+    href: "/company/recruiters",
+    icon: Users,
+    description: "Manage",
   },
 ];
 
