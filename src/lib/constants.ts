@@ -69,7 +69,6 @@ export const NAV_GROUPS = {
       title: "Main",
       items: [
         { label: "Overview", href: ROUTES.candidate },
-        { label: "Profile", href: `${ROUTES.candidate}/profile` },
         { label: "Calendar", href: `${ROUTES.candidate}/calendar` },
         { label: "Interviews", href: `${ROUTES.candidate}/interviews` },
         { label: "Messages", href: `${ROUTES.candidate}/messages` },
@@ -84,12 +83,6 @@ export const NAV_GROUPS = {
       items: [
         { label: "Resume", href: `${ROUTES.candidate}/resume` },
         { label: "Applications", href: `${ROUTES.candidate}/applications` },
-      ],
-    },
-    {
-      title: "General",
-      items: [
-        { label: "Settings", href: ROUTES.candidateSettings },
       ],
     },
   ],
