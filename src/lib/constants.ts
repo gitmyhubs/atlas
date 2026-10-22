@@ -18,9 +18,27 @@ export const ROUTES = {
   candidateAnalytics: "/candidate/analytics",
   mockInterviews: "/candidate/mock-interviews",
   company: "/company",
+  companyProfile: "/company/profile",
+  companyUserProfile: "/company/my-profile",
   companySettings: "/company/settings",
   admin: "/admin",
   adminSettings: "/admin/settings",
+} as const;
+
+export const COMPANY_USER_PROFILE = {
+  name: "Jane Smith",
+  email: "jane@example.com",
+  initials: "JS",
+  role: "company",
+  avatar: "",
+  phone: "+1 (415) 555-0112",
+  jobTitle: "Head of Talent Acquisition",
+  department: "People Operations",
+  location: "San Francisco, CA",
+  timezone: "pacific",
+  company: "TechCorp Solutions",
+  memberSince: "March 2024",
+  bio: "Talent leader focused on building thoughtful, high-performing teams. I partner with hiring managers across the organization to create a consistent, inclusive candidate experience from first contact through onboarding.",
 } as const;
 
 export const NAV_ITEMS = {
@@ -47,7 +65,7 @@ export const NAV_ITEMS = {
   ],
   company: [
     { label: "Overview", href: ROUTES.company },
-    { label: "Profile", href: `${ROUTES.company}/profile` },
+    { label: "Company Profile", href: ROUTES.companyProfile },
     { label: "Team", href: `${ROUTES.company}/team` },
     { label: "Departments", href: `${ROUTES.company}/departments` },
     { label: "Jobs", href: `${ROUTES.company}/jobs` },
@@ -91,7 +109,7 @@ export const NAV_GROUPS = {
       title: "Company",
       items: [
         { label: "Overview", href: ROUTES.company },
-        { label: "Company Profile", href: `${ROUTES.company}/profile` },
+        { label: "Company Profile", href: ROUTES.companyProfile },
         { label: "Recruiters", href: `${ROUTES.company}/recruiters` },
         { label: "Jobs", href: `${ROUTES.company}/jobs` },
         { label: "Candidates", href: `${ROUTES.company}/candidates` },
@@ -104,12 +122,6 @@ export const NAV_GROUPS = {
       items: [
         { label: "Analytics", href: `${ROUTES.company}/analytics` },
         { label: "Billing", href: `${ROUTES.company}/billing` },
-      ],
-    },
-    {
-      title: "General",
-      items: [
-        { label: "Settings", href: ROUTES.companySettings },
       ],
     },
   ],
@@ -144,11 +156,11 @@ export const ROLE_ROUTES = {
     settings: ROUTES.candidateSettings,
   },
   company: {
-    profile: `${ROUTES.company}/profile`,
+    profile: ROUTES.companyUserProfile,
     settings: ROUTES.companySettings,
   },
   recruiter: {
-    profile: `${ROUTES.company}/profile`,
+    profile: ROUTES.companyUserProfile,
     settings: ROUTES.companySettings,
   },
   admin: {
