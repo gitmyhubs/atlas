@@ -22,7 +22,20 @@ export const ROUTES = {
   companyUserProfile: "/company/my-profile",
   companySettings: "/company/settings",
   admin: "/admin",
+  adminProfile: "/admin/profile",
   adminSettings: "/admin/settings",
+} as const;
+
+export const ADMIN_USER_PROFILE = {
+  name: "Admin User",
+  email: "admin@atlas.dev",
+  initials: "AU",
+  role: "admin",
+  avatar: "",
+  phone: "",
+  location: "",
+  timezone: "",
+  bio: "",
 } as const;
 
 export const COMPANY_USER_PROFILE = {
@@ -141,12 +154,6 @@ export const NAV_GROUPS = {
         { label: "System", href: `${ROUTES.admin}/system` },
       ],
     },
-    {
-      title: "General",
-      items: [
-        { label: "Settings", href: ROUTES.adminSettings },
-      ],
-    },
   ],
 } as const;
 
@@ -164,7 +171,7 @@ export const ROLE_ROUTES = {
     settings: ROUTES.companySettings,
   },
   admin: {
-    profile: ROUTES.adminSettings,
+    profile: ROUTES.adminProfile,
     settings: ROUTES.adminSettings,
   },
 } as const;
