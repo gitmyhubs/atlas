@@ -16,7 +16,12 @@ export default function CompanyLayout({
     <DashboardShell
       groups={NAV_GROUPS.company}
       workspace={{ name: "Atlas Workspace", plan: "Pro" }}
-      user={{ name: "John Doe", email: "john@example.com", initials: "JD", role: "company" }}
+      user={{
+        name: "Jane Smith",
+        email: "jane@example.com",
+        initials: "JS",
+        role: "company",
+      }}
     >
       {children}
     </DashboardShell>

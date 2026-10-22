@@ -16,7 +16,12 @@ export default function AdminLayout({
     <DashboardShell
       groups={NAV_GROUPS.admin}
       workspace={{ name: "Atlas Admin", plan: "Enterprise" }}
-      user={{ name: "Admin User", email: "admin@atlas.dev", initials: "AU", role: "admin" }}
+      user={{
+        name: "Admin User",
+        email: "admin@atlas.dev",
+        initials: "AU",
+        role: "admin",
+      }}
     >
       {children}
     </DashboardShell>
