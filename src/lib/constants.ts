@@ -70,7 +70,6 @@ export const NAV_ITEMS = {
     { label: "Assessments", href: `${ROUTES.candidate}/assessments` },
     { label: "Mock Interviews", href: ROUTES.mockInterviews },
     { label: "Preparation", href: `${ROUTES.candidate}/preparation` },
-    { label: "Settings", href: ROUTES.candidateSettings },
     { label: "Documents", href: `${ROUTES.candidate}/documents` },
     { label: "Resume", href: `${ROUTES.candidate}/resume` },
     { label: "Applications", href: `${ROUTES.candidate}/applications` },
