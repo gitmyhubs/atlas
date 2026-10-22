@@ -145,6 +145,25 @@ export const NAV_GROUPS = {
   ],
 } as const;
 
+export const ROLE_ROUTES = {
+  candidate: {
+    profile: `${ROUTES.candidate}/profile`,
+    settings: ROUTES.candidateSettings,
+  },
+  company: {
+    profile: `${ROUTES.company}/profile`,
+    settings: ROUTES.companySettings,
+  },
+  recruiter: {
+    profile: `${ROUTES.company}/profile`,
+    settings: ROUTES.companySettings,
+  },
+  admin: {
+    profile: ROUTES.adminSettings,
+    settings: ROUTES.adminSettings,
+  },
+} as const;
+
 export const SIDEBAR_WIDTH = {
   collapsed: "0px",
   expanded: "260px",

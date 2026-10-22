@@ -19,7 +19,12 @@ export default function CandidateLayout({
     <DashboardShell
       groups={NAV_GROUPS.candidate}
       workspace={{ name: "Atlas Workspace", plan: "Pro" }}
-      user={{ name: "John Doe", email: "john@example.com", initials: "JD", role: "candidate" }}
+      user={{
+        name: "Sarah Chen",
+        email: "sarah.chen@email.com",
+        initials: "SC",
+        role: "candidate",
+      }}
     >
       {children}
     </DashboardShell>
