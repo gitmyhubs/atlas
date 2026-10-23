@@ -55,7 +55,7 @@ export function DashboardShell({
       <div
         className={cn(
           "flex min-h-screen flex-1 flex-col overflow-x-hidden transition-all duration-200",
-          !isMobile && open && "ml-65"
+          open && "md:ml-65"
         )}
       >
         <Header onMenuToggle={toggle} user={user} />

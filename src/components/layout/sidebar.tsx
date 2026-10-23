@@ -79,10 +79,10 @@ export function Sidebar({ open, onToggle, onClose, groups, workspace, user, isMo
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border bg-card transition-all duration-200",
-        isMobile
-          ? cn("w-70 max-w-[85vw]", !open && "-translate-x-full")
-          : cn("w-65", !open && "w-0 overflow-hidden")
+        "fixed inset-y-0 left-0 z-50 flex w-65 flex-col border-r border-border bg-card transition-all duration-200",
+        "max-md:w-70 max-md:max-w-[85vw] max-md:-translate-x-full",
+        !open && !isMobile && "w-0 overflow-hidden",
+        isMobile && open && "max-md:translate-x-0"
       )}
       role="navigation"
       aria-label="Main navigation"

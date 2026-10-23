@@ -4,7 +4,7 @@ import { useCallback, useEffect, useSyncExternalStore, useState } from "react";
 
 const SIDEBAR_WIDTH = "260px";
 const SIDEBAR_WIDTH_COLLAPSED = "0px";
-const MOBILE_BREAKPOINT = 768;
+const MOBILE_BREAKPOINT = 767.98;
 
 interface UseSidebarOptions {
   defaultOpen?: boolean;
