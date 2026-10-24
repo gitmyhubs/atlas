@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Logo } from "@/components/common/logo";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { ROUTES } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -12,89 +14,82 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <Card className="border-0 shadow-none">
-      <CardContent className="p-0">
-        <div className="rounded-lg border border-border bg-card p-8">
-          <div className="mb-6 text-center">
-            <h1 className="text-xl font-semibold tracking-tight text-foreground">
-              Create an account
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Get started with Atlas in seconds.
-            </p>
-          </div>
+    <Card className="py-0">
+      <CardContent className="p-6 sm:p-8">
+        <div className="mb-6 flex justify-center">
+          <Logo />
+        </div>
 
-          <form className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <label
-                  htmlFor="firstName"
-                  className="text-sm font-medium text-foreground"
-                >
-                  First Name
-                </label>
-                <Input id="firstName" placeholder="John" required />
-              </div>
-              <div className="space-y-2">
-                <label
-                  htmlFor="lastName"
-                  className="text-sm font-medium text-foreground"
-                >
-                  Last Name
-                </label>
-                <Input id="lastName" placeholder="Doe" required />
-              </div>
-            </div>
+        <div className="mb-6 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Create an account
+          </h1>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Get started with Atlas in seconds.
+          </p>
+        </div>
 
+        <form className="space-y-5">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="text-sm font-medium text-foreground"
-              >
-                Email
-              </label>
+              <Label htmlFor="firstName">First Name</Label>
               <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
+                id="firstName"
+                placeholder="John"
+                className="h-10"
                 required
               />
             </div>
-
             <div className="space-y-2">
-              <label
-                htmlFor="password"
-                className="text-sm font-medium text-foreground"
-              >
-                Password
-              </label>
-              <Input id="password" type="password" required />
+              <Label htmlFor="lastName">Last Name</Label>
+              <Input
+                id="lastName"
+                placeholder="Doe"
+                className="h-10"
+                required
+              />
             </div>
-
-            <div className="space-y-2">
-              <label
-                htmlFor="confirmPassword"
-                className="text-sm font-medium text-foreground"
-              >
-                Confirm Password
-              </label>
-              <Input id="confirmPassword" type="password" required />
-            </div>
-
-            <Button type="submit" className="w-full">
-              Create Account
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center text-sm text-muted-foreground">
-            Already have an account?{" "}
-            <Link
-              href={ROUTES.login}
-              className="font-medium text-foreground hover:underline"
-            >
-              Log in
-            </Link>
           </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              className="h-10"
+              required
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="password">Password</Label>
+            <Input id="password" type="password" className="h-10" required />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="confirmPassword">Confirm Password</Label>
+            <Input
+              id="confirmPassword"
+              type="password"
+              className="h-10"
+              required
+            />
+          </div>
+
+          <Button type="submit" className="h-10 w-full">
+            Create Account
+          </Button>
+        </form>
+
+        <div className="mt-6 text-center text-sm text-muted-foreground">
+          Already have an account?{" "}
+          <Link
+            href={ROUTES.login}
+            className="rounded-sm font-medium text-foreground underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+          >
+            Log in
+          </Link>
         </div>
       </CardContent>
     </Card>
