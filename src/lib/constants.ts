@@ -22,6 +22,7 @@ export const ROUTES = {
   companyUserProfile: "/company/my-profile",
   companySettings: "/company/settings",
   admin: "/admin",
+  adminLogin: "/admin/login",
   adminProfile: "/admin/profile",
   adminSettings: "/admin/settings",
 } as const;

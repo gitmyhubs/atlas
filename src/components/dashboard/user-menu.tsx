@@ -78,7 +78,7 @@ export function UserMenu({ user }: UserMenuProps) {
 
   const handleSignOut = () => {
     setOpen(false);
-    router.push(ROUTES.login);
+    router.push(role === "admin" ? ROUTES.adminLogin : ROUTES.login);
   };
 
   return (
