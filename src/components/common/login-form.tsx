@@ -17,13 +17,19 @@ interface LoginFormProps {
 const DEMO_CANDIDATE_EMAIL = 'candidatedemo@atlas.com';
 const DEMO_CANDIDATE_PASSWORD = 'CandidateDemo@123';
 
+const DEMO_COMPANY_EMAIL = 'company@atlas.com';
+const DEMO_COMPANY_PASSWORD = 'Company@123';
+
 export function LoginForm({ role }: LoginFormProps) {
   const config = AUTH_ROLE_CONFIG[role];
   const router = useRouter();
   const isCandidate = role === 'candidate';
-  const [email, setEmail] = useState(isCandidate ? DEMO_CANDIDATE_EMAIL : '');
+  const isCompany = role === 'company';
+  const [email, setEmail] = useState(
+    isCandidate ? DEMO_CANDIDATE_EMAIL : DEMO_COMPANY_EMAIL,
+  );
   const [password, setPassword] = useState(
-    isCandidate ? DEMO_CANDIDATE_PASSWORD : '',
+    isCandidate ? DEMO_CANDIDATE_PASSWORD : DEMO_COMPANY_PASSWORD,
   );
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,24 +37,38 @@ export function LoginForm({ role }: LoginFormProps) {
   function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!isCandidate) {
-      return;
-    }
-
     const normalizedEmail = email.trim().toLowerCase();
 
-    if (
-      normalizedEmail !== DEMO_CANDIDATE_EMAIL ||
-      password !== DEMO_CANDIDATE_PASSWORD
-    ) {
-      setError(
-        'Incorrect email or password. Please use the candidate demo credentials and try again.',
-      );
+    if (isCandidate) {
+      if (
+        normalizedEmail !== DEMO_CANDIDATE_EMAIL ||
+        password !== DEMO_CANDIDATE_PASSWORD
+      ) {
+        setError(
+          'Incorrect email or password. Please use the candidate demo credentials and try again.',
+        );
+        return;
+      }
+
+      setError(null);
+      router.push(ROUTES.candidate);
       return;
     }
 
-    setError(null);
-    router.push(ROUTES.candidate);
+    if (isCompany) {
+      if (
+        normalizedEmail !== DEMO_COMPANY_EMAIL ||
+        password !== DEMO_COMPANY_PASSWORD
+      ) {
+        setError(
+          'Incorrect email or password. Please use the company demo credentials and try again.',
+        );
+        return;
+      }
+
+      setError(null);
+      router.push(ROUTES.company);
+    }
   }
 
   return (
