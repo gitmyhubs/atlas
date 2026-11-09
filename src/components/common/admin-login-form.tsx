@@ -12,13 +12,33 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ROUTES } from "@/lib/constants";
 
+const DEMO_ADMIN_EMAIL = "admin@atlas.com";
+const DEMO_ADMIN_PASSWORD = "Admin@123";
+
 export function AdminLoginForm() {
   const router = useRouter();
+  const [email, setEmail] = useState(DEMO_ADMIN_EMAIL);
+  const [password, setPassword] = useState(DEMO_ADMIN_PASSWORD);
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (
+      normalizedEmail !== DEMO_ADMIN_EMAIL ||
+      password !== DEMO_ADMIN_PASSWORD
+    ) {
+      setError(
+        "Incorrect email or password. Please use the Platform Admin demo credentials and try again.",
+      );
+      return;
+    }
+
+    setError(null);
     router.push(ROUTES.admin);
   }
 
@@ -65,6 +85,14 @@ export function AdminLoginForm() {
               placeholder="you@example.com"
               autoComplete="email"
               className="h-10"
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                setError(null);
+              }}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "admin-login-error" : undefined}
+              required
             />
           </div>
 
@@ -85,6 +113,14 @@ export function AdminLoginForm() {
                 placeholder="Enter your password"
                 autoComplete="current-password"
                 className="h-10 pr-11"
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setError(null);
+                }}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? "admin-login-error" : undefined}
+                required
               />
               <button
                 type="button"
@@ -101,6 +137,16 @@ export function AdminLoginForm() {
               </button>
             </div>
           </div>
+
+          {error ? (
+            <p
+              id="admin-login-error"
+              role="alert"
+              className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+            >
+              {error}
+            </p>
+          ) : null}
 
           <div className="flex items-center gap-2">
             <Checkbox
@@ -122,7 +168,8 @@ export function AdminLoginForm() {
         </form>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Frontend preview only. No credentials are verified.
+          Frontend preview only. Admin credentials are verified locally and are
+          not used elsewhere on the platform.
         </p>
       </CardContent>
     </Card>
